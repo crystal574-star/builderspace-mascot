@@ -1,6 +1,6 @@
 # BuilderSpace 社团吉祥物：完整项目协作入口
 
-更新：2026-11-17（悉尼）。这是新版产品范围与协作约定，尚未实现的功能不代表已完成。
+更新：2026-11-29（悉尼）。这是产品范围与协作约定，尚未实现的功能不代表已完成。外观已定为社团 logo 里黄色那块拼图，见下面“外观与外壳”。
 
 GitHub 项目仓库：[crystal574-star/builderspace-mascot](https://github.com/crystal574-star/builderspace-mascot)。仓库只包含本玩偶项目；集成目标的外部源码不随仓库上传。
 
@@ -9,6 +9,43 @@ GitHub 项目仓库：[crystal574-star/builderspace-mascot](https://github.com/c
 完整版是一只具有社团外形、屏幕表情、触摸反应和语音交流能力的实体吉祥物。平时在桌面无线连接 echo-agent 帮用户做事；活动时可携带展示、互动并介绍 BuilderSpace。
 
 第一阶段仍然只做屏幕表情：采购一块带 PSRAM 的 ESP32-S3 开发板，加一块约 2 英寸 SPI 彩屏，完成脸、眨眼、视线和表情切换。触摸、无线、echo、语音和活动样机按阶段增加。现有 C3 保留用于灯带实验；P4 在同一 S3 上评审音频组合，避免计划性换板。初次烧录可用 USB；日常数据通信采用 Wi-Fi，先用 USB 电源供电。身体动作、集成电池、蓝牙和批量生产是后续选配，不是当前第一阶段前置条件。
+
+## 外观与外壳（2026-11-29）
+
+吉祥物的外形就是社团 logo 里**黄色那块拼图**，只做这一块；黑色那块不做。轮廓和两只竖条眼睛是从高清 logo 上直接描下来的，没有重画。之前的方糖、团子、软外套和两块拼图的方案都已作废，相关草图和脚本只留作记录。
+
+![左边是 logo，右边是模型](docs/design/d10/yellow-vs-logo.jpg)
+
+外壳是空心的，从中间最宽的一圈分成前后两半，后半带一圈止口和前半对位，用来 3D 打印后拼装。
+
+![前后两半拉开](docs/design/d10/shell-exploded.jpg)
+
+| 版本 | 大小 | 状态 |
+|---|---|---|
+| 外观模型和第一版空心壳 | 约 100 × 108 × 26 mm，壁厚 2.4 mm | 已完成，但按常见零件尺寸核算，装不下主板和屏幕 |
+| 装零件的壳 | 约 140 × 151 × 38 mm | 进行中：眼睛做成窗口、屏幕贴在脸后面；喇叭孔、麦克风孔、USB 线缺口打印时做出来；零件绑在一块可拆的内托板上 |
+
+![140 mm 时零件的摆放示意](docs/design/d10/layout-x1.4.png)
+
+没做到、没验证的：
+
+- 零件尺寸用的是常见值，主板、屏幕、C3 板都没量过实物；麦克风、功放、喇叭还没买，型号未定。
+- 没切片，没打印过；止口的配合量、打印朝向和支撑都没试。
+- 屏幕在前半壳上怎么固定还没做，要等量到屏幕板的尺寸。
+- 能不能自己站稳没验证。
+
+怎么重新生成（需要 Python 3.12，装有 numpy、scipy、opencv、Pillow、trimesh、manifold3d；中间文件放在不入库的 `local/d10/`）：
+
+```sh
+python -I docs/design/tools/trace_yellow.py docs/design/builderspace-logo-hires.webp docs/design/bsm-d10-piece.svg local/d10/overlay.png local/d10/yellow_outline.npz
+python -I docs/design/tools/build_piece.py local/d10/yellow_outline.npz local/d10/mesh140.npz 0 1.4 38
+python -I docs/design/tools/build_shell.py local/d10/mesh140.npz local/d10/shell140
+python -I docs/design/tools/build_parts.py local/d10/mesh140.npz local/d10/shell140 local/d10/parts140 docs/design/d10/layout-x1.4.png
+```
+
+第二行的 `0 1.4 38` 是眼槽深度、放大倍数和厚度；不带这三个数就是 100 mm 的原始大小。STL 和 `.blend` 文件不入库，用上面的命令生成；渲染用 `docs/design/tools/blender_shell.py`。每一步的决定和数字记在 [STATUS](docs/STATUS.md) 末尾。
+
+外观审核页是 claude.ai 上的私有页面（只有仓库所有者能打开），源文件在 [docs/review/appearance-review.html](docs/review/appearance-review.html)。
 
 ## 电脑上的屏幕表情预览
 
@@ -42,13 +79,15 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
 
 ## 当前硬件
 
-用户确认持有 ESP32-C3 ×6、WS2812 灯带、面包板、杜邦线、WS2812B 2020 灯珠 ×80。尚无屏幕。C3 确切板型、排针状态和 GPIO 可用性需要实物核对。
+已有：ESP32-C3 ×6（测试程序按 ESP32-C3 SuperMini 写的，实物板型待核对）、WS2812 灯带、面包板、杜邦线、WS2812B 2020 灯珠 ×80。
 
-屏幕候选为 Waveshare 2inch LCD Module（SKU 17344，240×320、SPI、ST7789 系列、非触摸），只购一块验证。最终接线以购买的 S3 板型和屏幕实物为准。不要提前把其他板子的引脚表写死。
+用户 2026-11-27 告知 P1 采购已完成：带 8MB PSRAM 的 ESP32-S3 开发板一块、2.0 寸 240×320 ST7789 SPI 屏一块（通用板 GMT020-02）。是否就是清单里那两条 eBay 商品、到手价、订单号和到货日还没补，见 [bom.csv](hardware/bom.csv) 和 [PURCHASES](docs/PURCHASES.md)。麦克风、功放、喇叭尚未购买。
+
+最终接线以到货的 S3 板和屏幕实物为准，不要提前把其他板子的引脚表写死。到货后先量板子和屏幕的长宽，外壳的大小要靠这两个数定。
 
 ## 资料和代码位置
 
-本目录当前是协作与评审文档入口，尚未包含可构建的玩偶固件。已有本地表情预览；真实屏幕与 echo 握手仍需分别验证。
+本仓库有协作与评审文档、本地表情预览、外观和外壳的生成脚本（`docs/design/tools/`），尚未包含可构建的玩偶固件。真实屏幕与 echo 握手仍需分别验证。
 
 原电脑的参考资料：
 
@@ -71,7 +110,7 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
 
 P1 屏幕表情 → P2 触摸互动 → P3 无线与 echo 状态 → P4 语音与任务交互 → P5 活动接待与外形 → P6 稳定展示与成员交接。P7 身体动作、集成电池和独立运行按需开启。详见 PHASES。
 
-现在可并行准备表情预览、屏幕采购、社团内容/角色草图和 echo 接口调查；实际实现优先交付 P1。未指定负责人，不表示已派发给其他 agent。
+外壳原本排在 P5，因为用户要先把外形和可打印的壳定下来，已提前开始；固件仍然优先交付 P1。现在可并行推进表情预览、外壳、社团内容和 echo 接口调查。未指定负责人，不表示已派发给其他 agent。
 
 ## 早期技术里程碑（保留原编号供交接）
 
