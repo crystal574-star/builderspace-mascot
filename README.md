@@ -10,22 +10,35 @@ GitHub 项目仓库：[crystal574-star/builderspace-mascot](https://github.com/c
 
 第一阶段仍然只做屏幕表情：采购一块带 PSRAM 的 ESP32-S3 开发板，加一块约 2 英寸 SPI 彩屏，完成脸、眨眼、视线和表情切换。触摸、无线、echo、语音和活动样机按阶段增加。现有 C3 保留用于灯带实验；P4 在同一 S3 上评审音频组合，避免计划性换板。初次烧录可用 USB；日常数据通信采用 Wi-Fi，先用 USB 电源供电。身体动作、集成电池、蓝牙和批量生产是后续选配，不是当前第一阶段前置条件。
 
+## 仓库里有什么
+
+| 文件夹 | 内容 | 状态 |
+|---|---|---|
+| [shell/](shell/) | 外壳：`tools/` 是生成模型的脚本，`renders/` 是渲染图和摆放示意图，`drawings/` 是描线图，`archive/` 是作废的旧方案 | 进行中 |
+| [preview/](preview/README.md) | 电脑上的屏幕表情预览（网页） | 能运行，样式待选 |
+| [firmware/](firmware/) | 板子上跑的程序，目前只有 C3 灯带测试 | S3 固件还没开始 |
+| [hardware/](hardware/) | 物料清单 `bom.csv`、接线图、引脚图、结构包络图 | 图是草案，未实测 |
+| [docs/](docs/) | 计划、分工、接口、SOP、采购和进度记录；`review/` 是外观审核页源文件 | 持续更新 |
+| [assets/](assets/) | 社团 logo 原图 | |
+
+新来帮忙的人先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 外观与外壳（2026-11-29）
 
 吉祥物的外形就是社团 logo 里**黄色那块拼图**，只做这一块；黑色那块不做。轮廓和两只竖条眼睛是从高清 logo 上直接描下来的，没有重画。之前的方糖、团子、软外套和两块拼图的方案都已作废，相关草图和脚本只留作记录。
 
-![左边是 logo，右边是模型](docs/design/d10/yellow-vs-logo.jpg)
+![左边是 logo，右边是模型](shell/renders/yellow-vs-logo.jpg)
 
 外壳是空心的，从中间最宽的一圈分成前后两半，后半带一圈止口和前半对位，用来 3D 打印后拼装。
 
-![前后两半拉开](docs/design/d10/shell-exploded.jpg)
+![前后两半拉开](shell/renders/shell-exploded.jpg)
 
 | 版本 | 大小 | 状态 |
 |---|---|---|
 | 外观模型和第一版空心壳 | 约 100 × 108 × 26 mm，壁厚 2.4 mm | 已完成，但按常见零件尺寸核算，装不下主板和屏幕 |
 | 装零件的壳 | 约 140 × 151 × 38 mm | 进行中：眼睛做成窗口、屏幕贴在脸后面；喇叭孔、麦克风孔、USB 线缺口打印时做出来；零件绑在一块可拆的内托板上 |
 
-![140 mm 时零件的摆放示意](docs/design/d10/layout-x1.4.png)
+![140 mm 时零件的摆放示意](shell/renders/layout-x1.4.png)
 
 没做到、没验证的：
 
@@ -37,13 +50,13 @@ GitHub 项目仓库：[crystal574-star/builderspace-mascot](https://github.com/c
 怎么重新生成（需要 Python 3.12，装有 numpy、scipy、opencv、Pillow、trimesh、manifold3d；中间文件放在不入库的 `local/d10/`）：
 
 ```sh
-python -I docs/design/tools/trace_yellow.py docs/design/builderspace-logo-hires.webp docs/design/bsm-d10-piece.svg local/d10/overlay.png local/d10/yellow_outline.npz
-python -I docs/design/tools/build_piece.py local/d10/yellow_outline.npz local/d10/mesh140.npz 0 1.4 38
-python -I docs/design/tools/build_shell.py local/d10/mesh140.npz local/d10/shell140
-python -I docs/design/tools/build_parts.py local/d10/mesh140.npz local/d10/shell140 local/d10/parts140 docs/design/d10/layout-x1.4.png
+python -I shell/tools/trace_yellow.py assets/builderspace-logo-hires.webp shell/drawings/bsm-d10-piece.svg local/d10/overlay.png local/d10/yellow_outline.npz
+python -I shell/tools/build_piece.py local/d10/yellow_outline.npz local/d10/mesh140.npz 0 1.4 38
+python -I shell/tools/build_shell.py local/d10/mesh140.npz local/d10/shell140
+python -I shell/tools/build_parts.py local/d10/mesh140.npz local/d10/shell140 local/d10/parts140 shell/renders/layout-x1.4.png
 ```
 
-第二行的 `0 1.4 38` 是眼槽深度、放大倍数和厚度；不带这三个数就是 100 mm 的原始大小。STL 和 `.blend` 文件不入库，用上面的命令生成；渲染用 `docs/design/tools/blender_shell.py`。每一步的决定和数字记在 [STATUS](docs/STATUS.md) 末尾。
+第二行的 `0 1.4 38` 是眼槽深度、放大倍数和厚度；不带这三个数就是 100 mm 的原始大小。STL 和 `.blend` 文件不入库，用上面的命令生成；渲染用 `shell/tools/blender_shell.py`。命令都从仓库根目录运行。每一步的决定和数字记在 [STATUS](docs/STATUS.md) 末尾。
 
 外观审核页是 claude.ai 上的私有页面（只有仓库所有者能打开），源文件在 [docs/review/appearance-review.html](docs/review/appearance-review.html)。
 
@@ -87,7 +100,7 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
 
 ## 资料和代码位置
 
-本仓库有协作与评审文档、本地表情预览、外观和外壳的生成脚本（`docs/design/tools/`），尚未包含可构建的玩偶固件。真实屏幕与 echo 握手仍需分别验证。
+本仓库有协作与评审文档、本地表情预览、外观和外壳的生成脚本（`shell/tools/`），尚未包含可构建的玩偶固件。真实屏幕与 echo 握手仍需分别验证。
 
 原电脑的参考资料：
 

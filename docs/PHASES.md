@@ -52,9 +52,9 @@ idf.py -p /dev/cu.usbserial-XXXX flash monitor
 
 **第 3 步：断电接线**
 
-候选接线如下，只是点屏的起点，A4 实测通过后才写成唯一 GPIO 表。图见 [p1-wiring.svg](p1-wiring.svg)：
+候选接线如下，只是点屏的起点，A4 实测通过后才写成唯一 GPIO 表。图见 [p1-wiring.svg](../hardware/p1-wiring.svg)：
 
-![P1 候选接线图](p1-wiring.svg)
+![P1 候选接线图](../hardware/p1-wiring.svg)
 
 按官方 v1.1 板的排针表（2026-11-19 核对），这 8 根线全在 J1 一排：3V3 是第 1 脚，GPIO9–14 是第 15–20 脚，G 是第 22 脚。兼容板的排列可能不同，按丝印上的名字找。
 

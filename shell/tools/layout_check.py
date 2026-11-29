@@ -6,7 +6,7 @@ A board with pin headers and plug-in jumper wires on them needs PLUG mm of depth
 the amp sit on the tray, which takes TRAY mm more. Speaker and mic sit on the shell wall.
 """
 import sys, numpy as np, cv2
-sys.path.insert(0, 'docs/design/tools')
+sys.path.insert(0, 'shell/tools')
 from fit_check import cavity, STEP
 
 PLUG = 26

@@ -41,13 +41,13 @@
 | 图号 | 名称 | 回答的问题 | 版本 | 状态 | 位置 |
 | --- | --- | --- | --- | --- | --- |
 | BSM-D01 | 系统框图 | 有哪些大块，谁和谁相连 | A | 草案 | 本文件第 3 节 |
-| BSM-D02 | P1 接线图 | 屏幕的 8 根线接哪里 | A | 草案，未实测 | [p1-wiring.svg](p1-wiring.svg) |
-| BSM-D03 | 引脚预算图 | 每根脚留给哪个阶段 | A | 草案，未实测 | [design/pin-budget.svg](design/pin-budget.svg) |
+| BSM-D02 | P1 接线图 | 屏幕的 8 根线接哪里 | A | 草案，未实测 | [p1-wiring.svg](../hardware/p1-wiring.svg) |
+| BSM-D03 | 引脚预算图 | 每根脚留给哪个阶段 | A | 草案，未实测 | [hardware/pin-budget.svg](../hardware/pin-budget.svg) |
 | BSM-D04 | 供电树 | 电从哪来，分给谁 | A | 草案，电流未实测 | 本文件第 4 节 |
 | BSM-D05 | 固件分层图 | 程序分几块，谁能调谁 | A | 草案，未写代码 | 本文件第 5 节 |
 | BSM-D06 | 状态与显示规则 | 屏幕什么时候显示哪张脸 | A | 草案 | 本文件第 5 节 |
 | BSM-D07 | 通信时序图 | 电脑和玩偶怎么对话 | A | 草案，未实现 | 本文件第 5 节 |
-| BSM-D08 | 结构包络图 | 壳子里必须留出什么 | A | 概念，未建模 | [design/mech-envelope.svg](design/mech-envelope.svg) |
+| BSM-D08 | 结构包络图 | 壳子里必须留出什么 | A | 概念，未建模 | [hardware/mech-envelope.svg](../hardware/mech-envelope.svg) |
 
 状态的含义见第 7 节。
 
@@ -98,13 +98,13 @@ flowchart LR
 
 第一阶段只接屏幕，一共 8 根线。逐步操作见 [SOP](SOP.md) 的 SOP-04。
 
-![BSM-D02 P1 接线图](p1-wiring.svg)
+![BSM-D02 P1 接线图](../hardware/p1-wiring.svg)
 
 ### BSM-D03 引脚预算图
 
 一块板子的引脚是有限的，屏幕、触摸、音频分三个阶段接上去。这张图先把每根脚预留给谁画清楚，免得 P2、P4 接线时发现脚被占了。
 
-![BSM-D03 引脚预算图](design/pin-budget.svg)
+![BSM-D03 引脚预算图](../hardware/pin-budget.svg)
 
 分配的依据：
 
@@ -226,7 +226,7 @@ sequenceDiagram
 
 吉祥物的名字、造型、材质都还没有和社团确认，所以这张图不画外形，只画外壳必须满足的七条约束和屏幕模块的已知尺寸。
 
-![BSM-D08 结构包络图](design/mech-envelope.svg)
+![BSM-D08 结构包络图](../hardware/mech-envelope.svg)
 
 建模的先后：到货后量出图上 A–G 和板子尺寸，更新这张图到版本 B；社团确认造型后，再按这张图建外壳模型。两件事缺一件都不开模。
 

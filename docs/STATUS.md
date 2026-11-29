@@ -181,3 +181,5 @@ C1 核对到的位置（voice-agent `5f4735aa`）：协议规范 `docs/device-pr
 
 - 2026-11-29 零件装得下吗（BSM-D10，估算）：用户问现在的空壳厚度够不够放零件、出声要不要开孔。用 `docs/design/tools/fit_check.py`（单个零件）和 `layout_check.py`（一起摆）按壳的实际内腔算，零件尺寸取常见值，都没量过实物：主板 S3 69 × 28 mm、屏幕板 60 × 36 mm（可显示 40.8 × 30.6，假设居中）、喇叭 Φ28、功放 19 × 18、麦克风 14 × 14；带排针再插杜邦线的板子按 26 mm 深算。结论：现在 100 × 108 × 26 mm（内腔最深 21 mm）放不下，宽 100 mm 时加厚到 44 mm 也排不开；整体放大 1.4 倍到约 140 × 151 × 36 mm（比例不变，内腔最深约 31 mm）全部放得下，示意图 `docs/design/d10/layout-x1.4.png`。各宽度下最薄能放下的厚度：120 mm 要 42，130 mm 要 41，140 mm 要 34，150 mm 要 33。
   给用户的建议（待确认，未动模型）：整体放大到 140 mm；两只眼睛做成窗口，屏幕贴在脸后面从窗口露出；喇叭孔、麦克风孔、USB 线缺口都在打印时做出来，不手钻，喇叭孔放背面；零件装在一块可拆的内托板上，托板和两半壳用螺丝固定；音频件还没买，建议 INMP441 麦克风、MAX98357A 功放、Φ28 mm 8Ω 喇叭，买排针已焊的。
+
+- 2026-11-29 目录整理：为了找人一起做，仓库按用途重新分了文件夹，并合并进 `main`。对应关系：`docs/design/tools/` → `shell/tools/`（作废方案的脚本进 `shell/archive/`）；`docs/design/d10/` → `shell/renders/`（两块拼图的旧渲染进 `shell/archive/`）；`docs/design/bsm-d10-piece*` → `shell/drawings/`；logo → `assets/`；`docs/p1-wiring.svg`、`pin-budget.svg`、`mech-envelope.svg` → `hardware/`；`hardware/c3_strip_test/` → `firmware/c3_strip_test/`。本条之前的记录里写的还是旧路径，按这张对应表找。新增 `CONTRIBUTING.md`。
