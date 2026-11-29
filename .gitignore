@@ -16,3 +16,8 @@ sdkconfig.old
 sdkconfig.local
 credentials*.json
 wifi*.json
+
+# 3D 模型大文件不入库，可用 docs/design/tools 里的脚本重新生成
+*.stl
+*.blend
+*.blend1

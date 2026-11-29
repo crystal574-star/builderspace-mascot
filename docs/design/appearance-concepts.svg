@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1076" width="1400" height="1076" font-family="-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" role="img" aria-label="BSM-D09 外形概念图：团子、方糖机器人、毛绒外套三个外形方向，以及共同的内部布局示意">
+<defs>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+<g id="screen">
+<rect x="-2" y="-2" width="44.8" height="34.6" rx="2.5" fill="#101828"/>
+<rect width="40.8" height="30.6" rx="1" fill="url(#scr)"/>
+<rect x="3.3" y="2.3" width="5.5" height="2.2" rx="1.1" fill="#fff" opacity=".8" transform="rotate(-30 6 3.4)"/>
+</g>
+<g id="faceSmile"><use href="#screen"/><g transform="scale(1.02) translate(0 -5.5)"><ellipse cx="12.6" cy="18.6" rx="2.2" ry="2.8" fill="#fff"/><ellipse cx="27.4" cy="18.6" rx="2.2" ry="2.8" fill="#fff"/><path d="M17 23.4q3 3.2 6 0" fill="none" stroke="#fff" stroke-width="2.46" stroke-linecap="round"/></g></g>
+<g id="faceWide"><use href="#screen"/><g transform="scale(1.02) translate(0 -5.5)"><ellipse cx="14" cy="18.4" rx="5" ry="6.2" fill="#fff"/><ellipse cx="26" cy="18.4" rx="5" ry="6.2" fill="#fff"/><circle cx="15" cy="19.4" r="2.6" fill="#18181B"/><circle cx="27" cy="19.4" r="2.6" fill="#18181B"/><path d="M17 26.6q3 3 6 0" fill="none" stroke="#fff" stroke-width="2.46" stroke-linecap="round"/></g></g>
+<g id="faceHappy"><use href="#screen"/><g transform="scale(1.02) translate(0 -5.5)" fill="none" stroke="#fff" stroke-width="2.46" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 20q3-4 6 0M24.4 20q3-4 6 0"/><path d="M15.9 22.8q0 3.2 2.05 3.2t2.05-2.6q0 2.6 2.05 2.6t2.05-3.2"/></g></g>
+</defs>
+<rect width="1400" height="1076" fill="#ffffff"/>
+<text x="40" y="42" font-size="21" font-weight="700" fill="#101828">BSM-D09　外形概念图（三个方向，待你选）</text>
+<text x="40" y="66" font-size="13" fill="#475467">玩偶长什么样还没和社团定。下面三个方向都把 2 寸屏当脸，尺寸是估算，只用来讨论，不能照着建模。</text>
+<line x1="40" y1="88" x2="70" y2="88" stroke="#079455" stroke-width="3" stroke-dasharray="7 4" stroke-linecap="round"/>
+<text x="78" y="92.5" font-size="12" fill="#344054">摸头区：头顶内侧贴电极</text>
+<circle cx="300" cy="88" r="2.6" fill="#98A2B3"/><circle cx="308" cy="88" r="2.6" fill="#98A2B3"/><circle cx="316" cy="88" r="2.6" fill="#98A2B3"/>
+<text x="326" y="92.5" font-size="12" fill="#344054">出音孔，P4 装喇叭时才开</text>
+<rect x="520" y="80" width="24" height="15" rx="4" fill="none" stroke="#98A2B3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="552" y="92.5" font-size="12" fill="#344054">社团标志位，标志待提供</text>
+<rect x="780" y="80" width="24" height="15" rx="4" fill="none" stroke="#98A2B3" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="812" y="92.5" font-size="12" fill="#344054">灰色细虚线：硬内胆的轮廓（只有 C）</text>
+<text x="1050" y="92.5" font-size="12" fill="#344054">屏幕上的脸来自表情预览，还没选定</text>
+
+<!-- A 团子 -->
+<rect x="40" y="108" width="420" height="548" rx="14" fill="#F9FAFB" stroke="#EAECF0"/>
+<circle cx="67" cy="136" r="13" fill="#101828"/><text x="67" y="141.5" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">A</text>
+<text x="88" y="142" font-size="17" font-weight="700" fill="#101828">团子</text>
+<text x="132" y="142" font-size="12.5" fill="#475467">硬壳，3D 打印</text>
+<rect x="352" y="123" width="92" height="26" rx="13" fill="#ECFDF3" stroke="#ABEFC6"/><text x="398" y="140.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#067647">建议先做</text>
+<g transform="translate(250 504) scale(3)" stroke-linejoin="round">
+<ellipse cx="0" cy="4.2" rx="42" ry="2.4" fill="#101828" opacity=".08"/>
+<ellipse cx="-17" cy="1.2" rx="10" ry="3.4" fill="#98A2B3"/><ellipse cx="17" cy="1.2" rx="10" ry="3.4" fill="#98A2B3"/>
+<ellipse cx="-46.5" cy="-38" rx="4.5" ry="9" fill="#EAE5D8" stroke="#475467" stroke-width=".5" transform="rotate(10 -46.5 -38)"/>
+<ellipse cx="46.5" cy="-38" rx="4.5" ry="9" fill="#EAE5D8" stroke="#475467" stroke-width=".5" transform="rotate(-10 46.5 -38)"/>
+<path d="M-46 -34C-46 -78 -30 -100 0 -100C30 -100 46 -78 46 -34C46 -12 40 0 26 0L-26 0C-40 0 -46 -12 -46 -34Z" fill="#F5F2EA" stroke="#475467" stroke-width=".5"/>
+<ellipse cx="-31" cy="-51" rx="4" ry="2.4" fill="#FF9EC0" opacity=".55"/><ellipse cx="31" cy="-51" rx="4" ry="2.4" fill="#FF9EC0" opacity=".55"/>
+<use href="#faceSmile" x="-20.4" y="-80"/>
+<circle cx="-8" cy="-35" r="1" fill="#98A2B3"/><circle cx="-4" cy="-35" r="1" fill="#98A2B3"/><circle cx="0" cy="-35" r="1" fill="#98A2B3"/><circle cx="4" cy="-35" r="1" fill="#98A2B3"/><circle cx="8" cy="-35" r="1" fill="#98A2B3"/>
+<rect x="-11" y="-26" width="22" height="11" rx="3" fill="none" stroke="#98A2B3" stroke-width=".4" stroke-dasharray="1.5 1.2"/>
+<text x="0" y="-19.3" font-size="3.3" text-anchor="middle" fill="#98A2B3">标志位</text>
+<path d="M-22 -91Q0 -102 22 -91" fill="none" stroke="#079455" stroke-width="1.2" stroke-dasharray="2.5 1.6" stroke-linecap="round"/>
+</g>
+<g stroke="#1570ef" fill="#1570ef" stroke-width="1"><line x1="100" y1="534" x2="400" y2="534"/><line x1="100" y1="529" x2="100" y2="539"/><line x1="400" y1="529" x2="400" y2="539"/><text x="250" y="551" font-size="12" text-anchor="middle" stroke="none" font-weight="700">约 100 mm</text><line x1="64" y1="204" x2="64" y2="504"/><line x1="59" y1="204" x2="69" y2="204"/><line x1="59" y1="504" x2="69" y2="504"/><text x="58" y="354" font-size="12" text-anchor="middle" stroke="none" font-weight="700" transform="rotate(-90 58 354)">约 100 mm</text></g>
+<g font-size="12.5" fill="#344054">
+<text x="55" y="578"><tspan font-weight="700" fill="#101828">做法</tspan><tspan dx="10">3D 打印前后两片硬壳，后盖用螺丝固定</tspan></text>
+<text x="55" y="598"><tspan font-weight="700" fill="#067647">好处</tspan><tspan dx="10">零件最少、最耐摔，和屏幕里的团子身形一致</tspan></text>
+<text x="55" y="618"><tspan font-weight="700" fill="#b42318">风险</tspan><tspan dx="10">外形比较素，角色感主要靠屏幕表情</tspan></text>
+<text x="55" y="638"><tspan font-weight="700" fill="#1570ef">估算</tspan><tspan dx="10">宽 100 × 高 100 × 深 60 mm</tspan></text>
+</g>
+
+<!-- B 方糖机器人 -->
+<rect x="490" y="108" width="420" height="548" rx="14" fill="#F9FAFB" stroke="#EAECF0"/>
+<circle cx="517" cy="136" r="13" fill="#101828"/><text x="517" y="141.5" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B</text>
+<text x="538" y="142" font-size="17" font-weight="700" fill="#101828">方糖机器人</text>
+<text x="633" y="142" font-size="12.5" fill="#475467">硬壳，3D 打印</text>
+<g transform="translate(700 504) scale(3)" stroke-linejoin="round">
+<ellipse cx="0" cy="4.2" rx="38" ry="2.4" fill="#101828" opacity=".08"/>
+<rect x="-24" y="-1" width="16" height="5" rx="2.5" fill="#98A2B3"/><rect x="8" y="-1" width="16" height="5" rx="2.5" fill="#98A2B3"/>
+<rect x="-43" y="-31" width="7.5" height="19" rx="3.7" fill="#D5DCE6" stroke="#475467" stroke-width=".5"/><rect x="35.5" y="-31" width="7.5" height="19" rx="3.7" fill="#D5DCE6" stroke="#475467" stroke-width=".5"/>
+<rect x="-9" y="-42" width="18" height="9" fill="#C7CED9" stroke="#475467" stroke-width=".5"/>
+<path d="M-24 -35L24 -35Q32 -35 33 -27L36 -8Q37 0 28 0L-28 0Q-37 0 -36 -8L-33 -27Q-32 -35 -24 -35Z" fill="#E7ECF3" stroke="#475467" stroke-width=".5"/>
+<line x1="0" y1="-100" x2="0" y2="-108.5" stroke="#475467" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="0" cy="-111" r="5" fill="#8B5CF6" opacity=".18"/><circle cx="0" cy="-111" r="3" fill="#8B5CF6" stroke="#5B21B6" stroke-width=".4"/>
+<rect x="-46" y="-78" width="5" height="14" rx="2" fill="#C7CED9" stroke="#475467" stroke-width=".5"/><rect x="41" y="-78" width="5" height="14" rx="2" fill="#C7CED9" stroke="#475467" stroke-width=".5"/>
+<rect x="-42" y="-100" width="84" height="60" rx="14" fill="#E7ECF3" stroke="#475467" stroke-width=".5"/>
+<circle cx="-35" cy="-47" r="1.1" fill="#98A2B3"/><circle cx="35" cy="-47" r="1.1" fill="#98A2B3"/>
+<use href="#faceWide" x="-20.4" y="-86"/>
+<line x1="5" y1="-24" x2="19" y2="-24" stroke="#98A2B3" stroke-width="1.3" stroke-linecap="round"/><line x1="5" y1="-19" x2="19" y2="-19" stroke="#98A2B3" stroke-width="1.3" stroke-linecap="round"/><line x1="5" y1="-14" x2="19" y2="-14" stroke="#98A2B3" stroke-width="1.3" stroke-linecap="round"/>
+<rect x="-21" y="-25.5" width="18" height="12" rx="3" fill="none" stroke="#98A2B3" stroke-width=".4" stroke-dasharray="1.5 1.2"/>
+<text x="-12" y="-18.3" font-size="3.3" text-anchor="middle" fill="#98A2B3">标志位</text>
+<path d="M-27 -97L-6 -97M6 -97L27 -97" fill="none" stroke="#079455" stroke-width="1.2" stroke-dasharray="2.5 1.6" stroke-linecap="round"/>
+</g>
+<g stroke="#1570ef" fill="#1570ef" stroke-width="1"><line x1="562" y1="534" x2="838" y2="534"/><line x1="562" y1="529" x2="562" y2="539"/><line x1="838" y1="529" x2="838" y2="539"/><text x="700" y="551" font-size="12" text-anchor="middle" stroke="none" font-weight="700">约 92 mm</text><line x1="514" y1="162" x2="514" y2="504"/><line x1="509" y1="162" x2="519" y2="162"/><line x1="509" y1="504" x2="519" y2="504"/><text x="508" y="333" font-size="12" text-anchor="middle" stroke="none" font-weight="700" transform="rotate(-90 508 333)">约 114 mm（含天线）</text></g>
+<g font-size="12.5" fill="#344054">
+<text x="505" y="578"><tspan font-weight="700" fill="#101828">做法</tspan><tspan dx="10">3D 打印头和身体两段，天线里可放已有的灯珠</tspan></text>
+<text x="505" y="598"><tspan font-weight="700" fill="#067647">好处</tspan><tspan dx="10">一眼像会动手的小机器人，天线能当状态灯</tspan></text>
+<text x="505" y="618"><tspan font-weight="700" fill="#b42318">风险</tspan><tspan dx="10">零件和接缝多，装配费事；天线容易磕断</tspan></text>
+<text x="505" y="638"><tspan font-weight="700" fill="#1570ef">估算</tspan><tspan dx="10">宽 92 × 高 114（含天线）× 深 60 mm</tspan></text>
+</g>
+
+<!-- C 毛绒外套 -->
+<rect x="940" y="108" width="420" height="548" rx="14" fill="#F9FAFB" stroke="#EAECF0"/>
+<circle cx="967" cy="136" r="13" fill="#101828"/><text x="967" y="141.5" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">C</text>
+<text x="988" y="142" font-size="17" font-weight="700" fill="#101828">毛绒外套</text>
+<text x="1066" y="142" font-size="12.5" fill="#475467">硬内胆加布套</text>
+<g transform="translate(1150 504) scale(3)" stroke-linejoin="round">
+<ellipse cx="0" cy="5" rx="46" ry="2.6" fill="#101828" opacity=".08"/>
+<circle cx="-31" cy="-90" r="13" fill="#E6D5BD" stroke="#8A6D4B" stroke-width=".5"/><circle cx="-31" cy="-90" r="7" fill="#F5C2C7"/>
+<circle cx="31" cy="-90" r="13" fill="#E6D5BD" stroke="#8A6D4B" stroke-width=".5"/><circle cx="31" cy="-90" r="7" fill="#F5C2C7"/>
+<ellipse cx="-48" cy="-36" rx="8" ry="13" fill="#E6D5BD" stroke="#8A6D4B" stroke-width=".5" transform="rotate(15 -48 -36)"/>
+<ellipse cx="48" cy="-36" rx="8" ry="13" fill="#E6D5BD" stroke="#8A6D4B" stroke-width=".5" transform="rotate(-15 48 -36)"/>
+<path d="M-50 -30C-52 -70 -36 -98 0 -98C36 -98 52 -70 50 -30C49 -8 38 0 0 0C-38 0 -49 -8 -50 -30Z" fill="#EBDCC6" stroke="#8A6D4B" stroke-width=".5"/>
+<ellipse cx="0" cy="-22" rx="21" ry="14" fill="#F6EEDF"/>
+<ellipse cx="-20" cy="-1" rx="13" ry="6.5" fill="#D9C5A7" stroke="#8A6D4B" stroke-width=".5"/><ellipse cx="20" cy="-1" rx="13" ry="6.5" fill="#D9C5A7" stroke="#8A6D4B" stroke-width=".5"/>
+<rect x="-30" y="-86" width="60" height="78" rx="10" fill="none" stroke="#98A2B3" stroke-width=".45" stroke-dasharray="1.6 1.6"/>
+<rect x="-24.4" y="-82" width="48.8" height="38.6" rx="5" fill="#F6EEDF" stroke="#8A6D4B" stroke-width=".5" stroke-dasharray="1.8 1.3"/>
+<use href="#faceHappy" x="-20.4" y="-78"/>
+<ellipse cx="-34" cy="-49" rx="4.5" ry="2.6" fill="#FF9EC0" opacity=".6"/><ellipse cx="34" cy="-49" rx="4.5" ry="2.6" fill="#FF9EC0" opacity=".6"/>
+<circle cx="-8" cy="-30" r="1" fill="#98A2B3"/><circle cx="-4" cy="-30" r="1" fill="#98A2B3"/><circle cx="0" cy="-30" r="1" fill="#98A2B3"/><circle cx="4" cy="-30" r="1" fill="#98A2B3"/><circle cx="8" cy="-30" r="1" fill="#98A2B3"/>
+<rect x="-10" y="-25" width="20" height="10" rx="3" fill="none" stroke="#98A2B3" stroke-width=".4" stroke-dasharray="1.5 1.2"/>
+<text x="0" y="-18.8" font-size="3.3" text-anchor="middle" fill="#98A2B3">标志位</text>
+<path d="M-16 -91.5Q0 -98.5 16 -91.5" fill="none" stroke="#079455" stroke-width="1.2" stroke-dasharray="2.5 1.6" stroke-linecap="round"/>
+</g>
+<g stroke="#1570ef" fill="#1570ef" stroke-width="1"><line x1="982" y1="534" x2="1318" y2="534"/><line x1="982" y1="529" x2="982" y2="539"/><line x1="1318" y1="529" x2="1318" y2="539"/><text x="1150" y="551" font-size="12" text-anchor="middle" stroke="none" font-weight="700">约 112 mm</text><line x1="964" y1="195" x2="964" y2="504"/><line x1="959" y1="195" x2="969" y2="195"/><line x1="959" y1="504" x2="969" y2="504"/><text x="958" y="350" font-size="12" text-anchor="middle" stroke="none" font-weight="700" transform="rotate(-90 958 350)">约 103 mm（含耳朵）</text></g>
+<g font-size="12.5" fill="#344054">
+<text x="955" y="578"><tspan font-weight="700" fill="#101828">做法</tspan><tspan dx="10">方盒内胆固定板子和屏，外面套可拆的绒布套</tspan></text>
+<text x="955" y="598"><tspan font-weight="700" fill="#067647">好处</tspan><tspan dx="10">最像玩偶，好抱好摸；换布套就能换造型</tspan></text>
+<text x="955" y="618"><tspan font-weight="700" fill="#b42318">风险</tspan><tspan dx="10">要会缝纫；隔着布摸头灵不灵要实测；会闷热</tspan></text>
+<text x="955" y="638"><tspan font-weight="700" fill="#1570ef">估算</tspan><tspan dx="10">宽 112 × 高 103（含耳朵）× 深 70 mm</tspan></text>
+</g>
+
+<!-- 侧视剖面 -->
+<rect x="40" y="676" width="560" height="380" rx="14" fill="#ffffff" stroke="#EAECF0"/>
+<text x="56" y="702" font-size="14" font-weight="700" fill="#101828">侧视剖面示意（以 A 为例，内部位置和厚度都待实测）</text>
+<g stroke="#1570ef" fill="#1570ef" stroke-width="1"><line x1="160" y1="730" x2="340" y2="730"/><line x1="160" y1="725" x2="160" y2="735"/><line x1="340" y1="725" x2="340" y2="735"/><text x="250" y="724" font-size="12" text-anchor="middle" stroke="none" font-weight="700">深约 60 mm</text></g>
+<g transform="translate(250 1040) scale(3)" stroke-linejoin="round">
+<rect x="-24" y="0" width="12" height="2.5" rx="1.2" fill="#98A2B3"/><rect x="12" y="0" width="12" height="2.5" rx="1.2" fill="#98A2B3"/>
+<path d="M-30 0L-30 -62C-30 -90 -16 -100 0 -100C16 -100 30 -90 30 -62L30 0Z" fill="#F5F2EA" stroke="#475467" stroke-width=".5"/>
+<path d="M-27.5 -2.5L-27.5 -62C-27.5 -88 -15 -97.5 0 -97.5C15 -97.5 27.5 -88 27.5 -62L27.5 -2.5Z" fill="#ffffff"/>
+<rect x="27.5" y="-62" width="2.5" height="56" fill="#98A2B3"/>
+<circle cx="28.75" cy="-56" r="1" fill="#344054"/><circle cx="28.75" cy="-12" r="1" fill="#344054"/>
+<rect x="27.3" y="-3.2" width="3" height="3" fill="#ffffff"/>
+<rect x="-30.3" y="-82" width="3.3" height="34.6" fill="#101828"/>
+<rect x="-27" y="-86" width="1.4" height="44" fill="#475467"/>
+<rect x="-25.6" y="-84.2" width="6" height="2.4" fill="#D0A84B"/>
+<path d="M-19.6 -83C-8 -83 -8 -60 6 -58" fill="none" stroke="#B54708" stroke-width="1" stroke-linecap="round"/>
+<rect x="3.2" y="-82" width="2.8" height="18" fill="#D0D5DD" stroke="#98A2B3" stroke-width=".3"/>
+<rect x="6" y="-84" width="1.6" height="66" fill="#079455"/>
+<rect x="4.6" y="-18" width="4.4" height="7" rx=".6" fill="#667085"/>
+<path d="M6.8 -11L6.8 -6Q6.8 -1.2 14 -1.2L44 -1.2" fill="none" stroke="#344054" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M-18 -90.5Q0 -101 18 -90.5" fill="none" stroke="#079455" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="-27.5" y="-36" width="9" height="14" rx="1.5" fill="#C7CED9" stroke="#667085" stroke-width=".4"/>
+<line x1="-30.3" y1="-33" x2="-27.4" y2="-33" stroke="#ffffff" stroke-width="1"/><line x1="-30.3" y1="-29" x2="-27.4" y2="-29" stroke="#ffffff" stroke-width="1"/><line x1="-30.3" y1="-25" x2="-27.4" y2="-25" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g font-size="12" fill="#344054">
+<text x="146" y="764" text-anchor="end" font-weight="700" fill="#101828">◀ 正面</text>
+<text x="146" y="842" text-anchor="end">屏幕</text><text x="146" y="858" text-anchor="end">只压边缘</text>
+<text x="146" y="950" text-anchor="end">喇叭</text><text x="146" y="966" text-anchor="end">和出音孔</text>
+<text x="362" y="761">摸头电极，贴在头顶内侧</text>
+<text x="362" y="804">开发板竖放，天线端朝上</text>
+<text x="362" y="841">排针和杜邦线，留弯折余量</text>
+<text x="362" y="894">后盖可拆，用螺丝固定</text>
+<text x="390" y="1041">USB 线从背面底部出，底座留线槽</text>
+</g>
+<g stroke="#98A2B3" stroke-width="1" fill="#98A2B3">
+<line x1="150" y1="845" x2="159" y2="845"/>
+<line x1="150" y1="953" x2="158" y2="953"/>
+<line x1="284" y1="757" x2="356" y2="757"/><circle cx="282" cy="757" r="2.2" stroke="none"/>
+<line x1="276" y1="800" x2="356" y2="800"/><circle cx="273" cy="800" r="2.2" stroke="none"/>
+<line x1="230" y1="832" x2="356" y2="837"/><circle cx="228" cy="832" r="2.2" stroke="none"/>
+<line x1="342" y1="890" x2="356" y2="890"/>
+</g>
+
+<!-- 共同规矩与大小参照 -->
+<rect x="620" y="676" width="360" height="380" rx="14" fill="#ffffff" stroke="#EAECF0"/>
+<text x="636" y="702" font-size="14" font-weight="700" fill="#101828">三个方向都要守的规矩（来自 BSM-D08）</text>
+<g font-size="12.5" fill="#344054">
+<text x="636" y="728">· 屏幕开窗对准可视区，面板不压玻璃</text>
+<text x="636" y="750">· 头顶内侧留摸头电极的位置</text>
+<text x="636" y="772">· USB 口从外面插得到，线从背面底部出</text>
+<text x="636" y="794">· 后盖可拆，不用胶封死</text>
+<text x="636" y="816">· 天线端不贴金属、电池和喇叭磁铁</text>
+<text x="636" y="838">· 预留喇叭腔、出音孔和麦克风孔</text>
+</g>
+<text x="636" y="868" font-size="12.5" font-weight="700" fill="#101828">大小参照（和上面三张图同一比例）</text>
+<rect x="636" y="882" width="257" height="162" rx="10" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="764.5" y="960" font-size="13" text-anchor="middle" fill="#475467">一张银行卡</text>
+<text x="764.5" y="980" font-size="12" text-anchor="middle" fill="#667085">85.6 × 54 mm</text>
+
+<!-- 待定事项与标题栏 -->
+<rect x="1000" y="676" width="360" height="380" rx="14" fill="#ffffff" stroke="#EAECF0"/>
+<text x="1016" y="702" font-size="14" font-weight="700" fill="#101828">还要你和社团定的</text>
+<g font-size="12.5" fill="#344054">
+<text x="1016" y="728">· 选 A、B 还是 C，或者告诉我想改哪里</text>
+<text x="1016" y="750">· 配色：社团的标志和颜色还没提供，图上的</text>
+<text x="1016" y="772">　米白、浅灰、燕麦色只为看清形状</text>
+<text x="1016" y="794">· 名字和性格</text>
+<text x="1016" y="816">· 屏幕上用哪张脸：图上是预览里的三张</text>
+</g>
+<rect x="1016" y="834" width="328" height="88" rx="10" fill="#fffaeb" stroke="#fec84b"/>
+<text x="1028" y="858" font-size="12.3" fill="#7a2e0e">尺寸按屏幕可视区 40.8 × 30.6 mm 估算。新买的屏</text>
+<text x="1028" y="880" font-size="12.3" fill="#7a2e0e">和板子到货量过之后才能定尺寸，所以这张图</text>
+<text x="1028" y="902" font-size="12.3" fill="#7a2e0e">现在只能用来选方向，不能照着建模。</text>
+<g font-size="12" fill="#101828">
+<rect x="1016" y="940" width="328" height="100" fill="#fff" stroke="#344054" stroke-width="1.2"/>
+<line x1="1016" y1="972" x2="1344" y2="972" stroke="#344054"/>
+<line x1="1016" y1="1004" x2="1344" y2="1004" stroke="#344054"/>
+<line x1="1178" y1="972" x2="1178" y2="1004" stroke="#344054"/>
+<text x="1026" y="961" font-weight="700" font-size="13.5">BSM-D09　外形概念图</text>
+<text x="1026" y="993">版本 A　·　2026-11-25</text>
+<text x="1188" y="993" fill="#b42318" font-weight="700">概念 · 未经社团确认</text>
+<text x="1026" y="1026" fill="#475467" font-size="11.5">依据：BSM-D08 的七条约束；尺寸为估算</text>
+</g>
+</svg>

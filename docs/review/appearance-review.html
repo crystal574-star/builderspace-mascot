@@ -1,0 +1,243 @@
+<meta charset="utf-8">
+<title>BuilderSpace 吉祥物外观审核</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* 布局：一张审核单。顶部是进度条带，接着是概念图，然后逐项审核表，最后是交流记录。 */
+:root {
+  --bg: #eef1f0; --paper: #ffffff; --ink: #1b2422; --muted: #5d6b68; --line: #d5dcda;
+  --accent: #0e7f8f; --accent-soft: #d6eff2; --ok: #1f7a4a; --ok-soft: #dcf2e4; --warn: #a15c07; --warn-soft: #fbecd4;
+  --font-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121817; --paper: #1b2321; --ink: #e5ecea; --muted: #9aa8a5; --line: #2e3a37;
+  --accent: #4cc3d3; --accent-soft: #163a3f; --ok: #5bd08f; --ok-soft: #173627; --warn: #f0b25a; --warn-soft: #3a2a12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121817; --paper: #1b2321; --ink: #e5ecea; --muted: #9aa8a5; --line: #2e3a37;
+  --accent: #4cc3d3; --accent-soft: #163a3f; --ok: #5bd08f; --ok-soft: #173627; --warn: #f0b25a; --warn-soft: #3a2a12; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 28px; line-height: 1.25; }
+h2 { font-size: 19px; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; font-family: var(--font-display); }
+.lede { color: var(--muted); max-width: 65ch; }
+.head { display: grid; gap: 8px; }
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.step b { display: block; font-size: 14px; }
+.step span { font-size: 12px; color: var(--muted); }
+.step.done { border-color: var(--ok); }
+.step.done b::before { content: "✓ "; color: var(--ok); }
+.step.now { border-color: var(--accent); background: var(--accent-soft); }
+section { display: grid; gap: 12px; }
+.figure { background: #fbfcfb; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+.figure img { display: block; width: 100%; min-width: 640px; }
+.note { font-size: 13px; color: var(--muted); }
+.flag { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.flag b { color: var(--warn); }
+a { color: var(--accent); }
+.items { display: grid; gap: 10px; }
+.item { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; }
+.item-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.item-top h3 { margin: 0; font-size: 16px; }
+.item p.q { color: var(--muted); font-size: 13px; }
+.badge { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); white-space: nowrap; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.change { background: var(--warn-soft); color: var(--warn); }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choices button, .verdict button, .send { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.choices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.verdict { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.verdict button[data-v="ok"][aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--paper); }
+.verdict button[data-v="change"][aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: var(--paper); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+textarea, input[type="text"] { font: inherit; font-size: 14px; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: var(--bg); color: var(--ink); resize: vertical; }
+.status { font-size: 12px; color: var(--muted); min-height: 1em; }
+.log { display: grid; gap: 8px; }
+.msg { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.msg .who { font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.msg .who.claude { color: var(--accent); }
+.msg .text { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.msg time { grid-column: 2; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.composer { display: grid; gap: 8px; }
+.composer-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.send { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.empty { color: var(--muted); font-size: 14px; background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; padding: 14px; }
+@media (max-width: 640px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 23px; } .msg { grid-template-columns: minmax(0, 1fr); } .msg time { grid-column: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">BSM · P1 屏幕表情 · 外观审核单</div>
+    <h1>BuilderSpace 吉祥物外观审核</h1>
+    <p class="lede">硬件已经买好。外形定为 logo 里黄色那块拼图，下面是现在的模型和空心壳。请逐项看过，标“通过”或者“要改”，有想法就写在旁边。你点的每一项都会存到云端，换台设备打开这个页面也是同样的内容，我下次也能读到。</p>
+  </header>
+
+  <div class="track" aria-label="进度">
+    <div class="step done"><b>表情预览</b><span>已按 EchoAgent Bot 重写</span></div>
+    <div class="step done"><b>采购</b><span>11-27 你告知已完成；订单号、到手价待补</span></div>
+    <div class="step now"><b>外观审核</b><span>就是这一页</span></div>
+    <div class="step"><b>到货量尺寸</b><span>按 SOP-02，BSM-D08 升到版本 B</span></div>
+  </div>
+
+  <section>
+    <h2>现在的外形：照 logo 做的黄色拼图</h2>
+    <p class="lede">吉祥物只做 logo 里黄色那一块，黑色那块不做了。轮廓和眼睛都是从高清 logo 上描下来的，没有重画。</p>
+    <div class="figure"><img src="yellow-vs-logo.jpg" alt="左边是社团 logo 里的黄色拼图块，右边是按它建的 3D 模型正面：亮面橙黄色，两只深色竖条眼睛，轮廓一致"></div>
+    <p class="note">左边是 logo，右边是模型的正面渲染。约 100 × 108 mm，中间厚约 26 mm，整圈圆边。</p>
+    <h2>空心壳，前后两半</h2>
+    <div class="figure"><img src="shell-exploded.jpg" alt="黄色拼图块拆成前后两半拉开的斜侧面渲染：前半带两只眼睛，后半是背面，两半都是空心的薄壳"></div>
+    <p class="note">从中间最宽的那一圈分开。前半带眼睛，后半是背面。</p>
+    <div class="figure"><img src="shell-open.jpg" alt="两半壳并排摆放、都露出里面：左边是前半的内侧，能看到两只眼睛在里面鼓出的形状和一圈台阶；右边是后半的内侧，边上一圈凸起的止口"></div>
+    <p class="note">打开看里面：左边是前半，右边是后半。壁厚 2.4 mm。后半边上有一圈 2 mm 高的止口，插进前半的台阶里对位，左右留 0.2 mm 的活动量。里面前后最宽约 21 mm，眼睛后面约 19 mm。两半一共约 46 cm³ 塑料，PLA 约 57 克。</p>
+    <p class="flag"><b>还没做的：</b>壳里是空的，没有螺丝柱、卡扣，也没有主板、麦克风、灯的固定位和出线孔，两半现在只靠止口对位，要粘或者另加固定。100 mm 的宽度是暂定的，零件能不能装进去没核对。没切片，没打印过。</p>
+  </section>
+
+  <section>
+    <h2>屏幕表情</h2>
+    <p class="lede">在 <a href="preview/index.html" target="_blank" rel="noopener">表情预览</a> 里试样式、配色、身形和构图，再回来这里选。预览里的“导出 JSON”按钮在这个页面里用不了，你选好了告诉我就行。</p>
+  </section>
+
+  <section>
+    <h2>逐项审核</h2>
+    <p class="status" id="db-status">正在连接云端存储…</p>
+    <div class="items" id="items"></div>
+  </section>
+
+  <section>
+    <h2>交流记录</h2>
+    <p class="lede">我们关于这只玩偶的讨论要点记在这里，两台设备都能看。你也可以直接留言，我下次会读。</p>
+    <div class="log" id="log"><p class="empty">还没有记录。第一条会在连上云端后出现；你也可以在下面写一条。</p></div>
+    <form class="composer" id="composer">
+      <label for="msg-input" class="note">给 Claude 留言</label>
+      <textarea id="msg-input" rows="3" placeholder="比如：我选 A，但颜色想换成社团的蓝色"></textarea>
+      <div class="composer-row"><span class="status" id="msg-status"></span><button class="send" type="submit" id="msg-send">发送</button></div>
+    </form>
+  </section>
+</div>
+
+<script>
+const ITEMS = [
+  { id: 'd10-yellow', title: '黄色那块的外形', q: '照 logo 里黄色那块描的。', options: [] },
+  { id: 'd10-shell', title: '空心壳的分法', q: '从中间一圈分成前后两半，壁厚 2.4 mm，后半带一圈止口。', options: [] },
+  { id: 'd10-size', title: '整体大小', q: '现在宽约 100 mm、厚约 26 mm，是暂定的。主板和屏幕能不能装进去还没核对，装不下就要整体放大。', options: ['尽量保持这么大', '可以放大'] },
+  { id: 'style', title: '表情样式', q: '预览里的五种画法。', options: ['潮玩', '贴纸', '软糖', '屏幕脸', '像素'] },
+  { id: 'color', title: 'Bot 配色', q: '预览里的八套颜色。社团的标志色还没提供，可以先选一个临时的。', options: ['紫', '蓝', '橙', '青', '玫红', '绿', '墨', '酒红'] },
+  { id: 'shape', title: '屏幕里的身形', q: '整只 Bot 模式下的身体轮廓。', options: ['圆', '方糖', '豆子', '团子'] },
+  { id: 'mode', title: '屏幕构图', q: '屏幕上显示整只 Bot，还是让脸铺满屏幕。', options: ['整只 Bot', '脸铺满屏幕'] },
+  { id: 'idleface', title: '平时的脸', q: '待机时用哪张脸。预览里有八张，选好后把名字写在备注里。', options: [] },
+  { id: 'proposed', title: '三个提议表情', q: '正在听（大眼加小横嘴）、出错了（挤眼加小横嘴）、离线（横线眼加调暗）这三个原版没有，是我拼的。', options: ['三个都同意', '部分要改'] },
+  { id: 'name', title: '名字和性格', q: '还没定。想到了就写在备注里。', options: [] }
+];
+const $ = id => document.getElementById(id);
+const state = {};
+let db = null, canWrite = true;
+
+function renderItems() {
+  const box = $('items');
+  box.textContent = '';
+  for (const item of ITEMS) {
+    const s = state[item.id] || {};
+    const el = document.createElement('article');
+    el.className = 'item';
+    const top = document.createElement('div'); top.className = 'item-top';
+    const h = document.createElement('h3'); h.textContent = item.title;
+    const badge = document.createElement('span');
+    badge.className = 'badge' + (s.verdict === 'ok' ? ' ok' : s.verdict === 'change' ? ' change' : '');
+    badge.textContent = s.verdict === 'ok' ? '通过' : s.verdict === 'change' ? '要改' : '待审';
+    top.append(h, badge);
+    const q = document.createElement('p'); q.className = 'q'; q.textContent = item.q;
+    el.append(top, q);
+    if (item.options.length) {
+      const c = document.createElement('div'); c.className = 'choices'; c.setAttribute('role', 'group'); c.setAttribute('aria-label', item.title);
+      for (const opt of item.options) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+        b.setAttribute('aria-pressed', String(s.choice === opt)); b.disabled = !canWrite;
+        b.addEventListener('click', () => save(item.id, { choice: s.choice === opt ? '' : opt }));
+        c.append(b);
+      }
+      el.append(c);
+    }
+    const v = document.createElement('div'); v.className = 'verdict';
+    for (const [val, label] of [['ok', '通过'], ['change', '要改']]) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.v = val; b.textContent = label;
+      b.setAttribute('aria-pressed', String(s.verdict === val)); b.disabled = !canWrite;
+      b.addEventListener('click', () => save(item.id, { verdict: s.verdict === val ? '' : val }));
+      v.append(b);
+    }
+    el.append(v);
+    const ta = document.createElement('textarea'); ta.rows = 2; ta.id = 'note-' + item.id;
+    ta.placeholder = '备注（离开输入框时自动保存）'; ta.value = s.note || ''; ta.disabled = !canWrite;
+    ta.setAttribute('aria-label', item.title + '的备注');
+    ta.addEventListener('change', () => save(item.id, { note: ta.value.trim() }));
+    el.append(ta);
+    if (s.updatedAt) { const t = document.createElement('p'); t.className = 'status'; t.textContent = '上次修改 ' + fmt(s.updatedAt); el.append(t); }
+    box.append(el);
+  }
+}
+
+function fmt(iso) {
+  try { return new Date(iso).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch { return iso; }
+}
+
+async function save(id, patch) {
+  const next = { ...(state[id] || {}), ...patch, updatedAt: new Date().toISOString() };
+  state[id] = next; renderItems();
+  if (!db) { $('db-status').textContent = '没连上云端，这次的修改不会保存。'; return; }
+  try { await db.doc('review/' + id).set(next); }
+  catch (e) {
+    if (e && e.code === 'invalid_argument') { canWrite = false; renderItems(); $('db-status').textContent = '你在这个页面只有查看权限。'; }
+    else $('db-status').textContent = '保存失败，请稍后再点一次。';
+  }
+}
+
+function renderLog(docs) {
+  const box = $('log');
+  if (!docs.length) return;
+  box.textContent = '';
+  for (const d of docs) {
+    const m = d.data();
+    const el = document.createElement('div'); el.className = 'msg';
+    const who = document.createElement('div'); who.className = 'who' + (m.who === 'claude' ? ' claude' : '');
+    who.textContent = m.who === 'claude' ? 'Claude' : '你';
+    const text = document.createElement('div'); text.className = 'text'; text.textContent = String(m.text || '');
+    const t = document.createElement('time'); t.textContent = fmt(m.at);
+    el.append(who, text, t);
+    box.append(el);
+  }
+}
+
+$('composer').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('msg-input').value.trim();
+  if (!text) return;
+  if (!db) { $('msg-status').textContent = '没连上云端，留言发不出去。'; return; }
+  $('msg-send').disabled = true;
+  try { await db.collection('log').add({ who: 'user', text, at: new Date().toISOString() }); $('msg-input').value = ''; $('msg-status').textContent = '已发送'; }
+  catch { $('msg-status').textContent = '发送失败，请再试一次。'; }
+  $('msg-send').disabled = false;
+});
+
+renderItems();
+
+(async () => {
+  db = window.claude ? await window.claude.use('db') : null;
+  if (!db) { $('db-status').textContent = '这个视图连不上云端存储（可能没登录），只能看不能存。'; return; }
+  const user = await window.claude.use('user');
+  if (user) { const w = await user.can('data.write'); if (w === false) { canWrite = false; $('msg-send').disabled = true; } }
+  const timer = setTimeout(() => { $('db-status').textContent = '云端暂时没响应，显示的可能不是最新内容。'; }, 10000);
+  db.collection('review').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('db-status').textContent = canWrite ? '已连上云端，修改会自动保存。' : '你在这个页面只有查看权限。'; }
+    for (const d of snap.docs) state[d.id] = d.data();
+    const active = document.activeElement && document.activeElement.tagName === 'TEXTAREA' && document.activeElement.id.startsWith('note-');
+    if (!active) renderItems();
+  }, () => { clearTimeout(timer); $('db-status').textContent = '和云端的连接断了，刷新页面可以重连。'; });
+  db.collection('log').orderBy('at').onSnapshot(snap => renderLog(snap.docs), () => {});
+})();
+</script>

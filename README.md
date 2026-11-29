@@ -26,6 +26,10 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
 
 ## 完整版规划与协作文件
 
+- [设计图纸集与讲解稿](docs/DESIGN.md)：八张图（系统、接线、引脚、供电、固件、状态、时序、结构）和一份讲给别人听的稿子。全部是草案，未在实物上验证。
+- [规范化操作 SOP](docs/SOP.md)：买零件、验货、装环境、接线、烧录、改东西、验收的打勾清单。
+- [开源硬件项目的做法参考](docs/OSHW_REFERENCE.md)：别的开源硬件仓库怎么组织图纸和文件，我们照搬哪些。
+- [物料清单 bom.csv](hardware/bom.csv)：机器可读的清单，和 PURCHASES 对应。
 - [EchoAgent Bot 表情、动态与样式全集](docs/ECHO_BOT_REFERENCE.md)：表情的来源盘点；预览已照它实现，用哪一套仍需用户选定。
 
 - [完整版功能蓝图](docs/MASTER_PLAN.md)：用户确认的愿景、两种使用场景、全部模块与待决策项。
