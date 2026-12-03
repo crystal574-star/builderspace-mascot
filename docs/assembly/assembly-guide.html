@@ -1,0 +1,383 @@
+<title>吉祥物组装指南</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* 布局：左边是八步的目录，右边一次只看一步——图、接线表、要打勾的检查项。 */
+  :root {
+    --bg: #F2F5F3; --surface: #FFFFFF; --ink: #16201C; --muted: #5C6B64; --line: #D5DDD8;
+    --accent: #0B7A5B; --accent-ink: #FFFFFF; --warn-bg: #FFF4D6; --warn-ink: #6B4A00;
+    --board: #0E5C46; --board-ink: #EAF6F0; --pad: #D9B44A; --case: rgba(0, 0, 0, .22);
+    --display: "Space Grotesk", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1614; --surface: #172220; --ink: #E6EEEA; --muted: #93A39B; --line: #2A3833;
+      --accent: #3CCB9C; --accent-ink: #06261C; --warn-bg: #3A2E0B; --warn-ink: #F3D58A;
+      --board: #134E3C; --board-ink: #DDEFE7; --pad: #E0BE5A; --case: rgba(255, 255, 255, .5); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1614; --surface: #172220; --ink: #E6EEEA; --muted: #93A39B; --line: #2A3833;
+    --accent: #3CCB9C; --accent-ink: #06261C; --warn-bg: #3A2E0B; --warn-ink: #F3D58A;
+    --board: #134E3C; --board-ink: #DDEFE7; --pad: #E0BE5A; --case: rgba(255, 255, 255, .5); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.65 var(--body); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header.top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  header.top h1 { margin: 0; font: 700 26px/1.2 var(--display); text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); }
+  .notice { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; }
+  .notice strong { font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 22px; align-items: start; }
+  nav.rail { display: grid; gap: 4px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+  nav.rail a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+  nav.rail a:hover { background: var(--surface); }
+  nav.rail a[aria-current="step"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+  nav.rail a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .num { font: 700 13px/26px var(--display); width: 26px; height: 26px; text-align: center; border-radius: 50%; border: 1.5px solid var(--line); color: var(--muted); }
+  a.done .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  nav.rail small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; }
+  main { min-width: 0; }
+  .step-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; }
+  .step-head .kicker { font: 700 13px/1 var(--display); letter-spacing: .08em; color: var(--accent); }
+  .step-head h2 { margin: 0; font: 700 24px/1.25 var(--display); flex: 1 1 260px; text-wrap: balance; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .chip.ok { border-color: var(--accent); color: var(--accent); }
+  .lead { max-width: 66ch; margin: 10px 0 0; }
+  .why { max-width: 66ch; color: var(--muted); margin: 8px 0 0; }
+  section.block { margin-top: 22px; }
+  section.block > h3 { margin: 0 0 8px; font: 700 15px/1.3 var(--display); }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  .figure svg { display: block; min-width: 560px; width: 100%; height: auto; }
+  .figure figcaption, .cap { padding: 8px 14px 12px; color: var(--muted); font-size: 13px; }
+  figure { margin: 0; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .pin { font-family: var(--mono); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+  .swatch { display: inline-block; width: 22px; height: 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 1.5px var(--case); }
+  ol.todo, ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  ol.todo label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  ol.todo input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+  ol.todo input:checked + span { color: var(--muted); text-decoration: line-through; }
+  ul.plain li { padding-left: 16px; position: relative; max-width: 70ch; }
+  ul.plain li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  .done-box { border: 1.5px solid var(--accent); border-radius: 12px; padding: 12px 14px; max-width: 70ch; }
+  .done-box b { color: var(--accent); font-family: var(--display); }
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .part { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+  .part h4 { margin: 0; font: 700 15px/1.3 var(--display); }
+  .part p { margin: 0; font-size: 13.5px; }
+  .part .look { color: var(--muted); }
+  pre { margin: 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font: 13px/1.5 var(--mono); }
+  .pager { display: flex; gap: 10px; justify-content: space-between; margin-top: 28px; }
+  button { font: inherit; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  svg text { font-family: var(--body); fill: var(--ink); }
+  svg .mono { font-family: var(--mono); font-weight: 600; }
+  svg .on-board { fill: var(--board-ink); }
+  svg .quiet { fill: var(--muted); }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    nav.rail { position: static; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+    nav.rail a { flex: none; grid-template-columns: 26px auto; }
+    nav.rail small { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) { nav.rail a, button { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>吉祥物组装指南</h1>
+    <p>BuilderSpace · 一块 S3 加屏幕、摸头、麦克风、喇叭，八步装起来</p>
+  </header>
+  <div class="notice"><strong>先看这句：</strong>零件还没到手，下面的接法是按仓库里的引脚预算画的，没有在实物上验证过。到货后以板子上印的字为准；麦克风、功放、喇叭的型号还没定，买的型号不同，脚的名字会不一样。</div>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="步骤"></nav>
+    <main id="main" aria-live="polite"></main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const WIRE = { red: ['红', '#D93A2B'], black: ['黑', '#22272B'], yellow: ['黄', '#E3B505'], blue: ['蓝', '#2B6FD9'], green: ['绿', '#1F9D55'],
+    orange: ['橙', '#E8791D'], purple: ['紫', '#8B4FD1'], white: ['白', '#E9ECEA'], brown: ['棕', '#8A5A2B'], gray: ['灰', '#8C959B'] };
+
+  // S3 上用到的脚。label 是我们说的名字，silk 是板子上大概会印的字
+  const S3 = {
+    '3V3': { label: '3V3', silk: '3V3 或 3.3V' }, '5V': { label: '5V', silk: '5V 或 5Vin' }, G: { label: 'GND', silk: 'G 或 GND' },
+    1: { label: 'GPIO1', silk: '1' }, 4: { label: 'GPIO4', silk: '4' }, 5: { label: 'GPIO5', silk: '5' }, 6: { label: 'GPIO6', silk: '6' },
+    7: { label: 'GPIO7', silk: '7' }, 9: { label: 'GPIO9', silk: '9' }, 10: { label: 'GPIO10', silk: '10' }, 11: { label: 'GPIO11', silk: '11' },
+    12: { label: 'GPIO12', silk: '12' }, 13: { label: 'GPIO13', silk: '13' }, 14: { label: 'GPIO14', silk: '14' }, 15: { label: 'GPIO15', silk: '15' },
+    16: { label: 'GPIO16', silk: '16' }
+  };
+
+  const STEPS = [
+    { id: 'parts', title: '认零件', short: '每块板子是什么', when: '到货当天，约 15 分钟', gate: '等 S3 和屏幕到货',
+      lead: '先不接任何线。把每样零件拿在手里，认出它是什么、哪一面朝上、脚上印着什么字。后面每一步都靠这些字来找脚，不靠数位置。',
+      why: '整只玩偶只有一块主控板，叫 ESP32-S3，下面简称 S3。其他零件都是它的感官：屏幕是脸，铜箔是被摸的皮肤，麦克风是耳朵，功放和喇叭是嘴。',
+      overview: true,
+      parts: [
+        { name: 'ESP32-S3 开发板', state: '已买，等到货', what: '主控。跑程序、连 Wi-Fi、指挥其他零件。', look: '金属壳上应印着 N16R8。两个 USB-C 口，找标着 COM 或 UART 的那个。两排排针应该已经焊好。' },
+        { name: '2.0 寸屏幕', state: '已买，等到货', what: '脸。240×320 像素，驱动芯片 ST7789。', look: '背面印着 GMT020-02。8 个脚，把它们的字按顺序抄下来，应该有 BL、CS、DC、RST、SDA、SCL、VCC、GND。' },
+        { name: '杜邦线', state: '手头有，待核对', what: '两头带插头的细线，不用焊。', look: '板子和屏幕都是针，所以要两头都是孔的“母对母”线，至少 8 根。' },
+        { name: 'USB-C 数据线', state: '手头有，待核对', what: '给 S3 供电，也用来把程序传进去。', look: '必须能传数据。只能充电的线，电脑认不出板子。' },
+        { name: '铜箔胶带', state: '还没买', what: '贴在壳里头顶的位置，手隔着外壳靠近时 S3 能感觉到。', look: '买带导电胶的。' },
+        { name: '数字麦克风', state: '还没买', what: '耳朵。建议型号 INMP441。', look: '只能接 3.3V。买排针已焊好的。' },
+        { name: '数字功放和喇叭', state: '还没买', what: '嘴。功放建议 MAX98357A，喇叭建议 8Ω、2 到 3W、带线。', look: '功放买排针已焊好的；喇叭的两根线接在功放的接线端子上。' },
+        { name: '充电宝', state: '待确认', what: '活动时给整只玩偶供电。', look: '有的充电宝电流太小会自己关机，要试过才知道。' }
+      ],
+      checks: ['S3 金属壳上的字抄下来了，带 R8', '找到了标 COM 或 UART 的 USB-C 口', 'S3 两排排针已经焊好，没有歪', '屏幕背面 8 个脚的字按顺序抄下来了', '数出至少 8 根母对母杜邦线', '给板子正反面、屏幕背面各拍了一张照片'],
+      mistakes: ['买到的模组印的是 N16 或 N8，没有 R8：那是没有额外内存的型号，画动画会不够用，先别往下做。', '屏幕的脚没焊排针：要么请会焊的人帮忙，要么退换。'],
+      done: '你能指着每个零件说出它是什么，并且手里有一张抄着屏幕 8 个脚名字的纸。' },
+
+    { id: 'power', title: '只给 S3 上电', short: '确认板子是好的', when: '约 10 分钟', gate: '等 S3 到货',
+      lead: '还是不接屏幕。只用一根 USB-C 线把 S3 接到电脑，确认它能通电、电脑能认出它。板子有问题的话，这一步就能发现，不会连累屏幕。',
+      why: '电脑通过这根线给板子 5V 的电，板子自己把它降成 3.3V 给芯片用。电脑认出它以后，会多出一个“串口”，以后程序就是从这个口传进去的。',
+      code: ['ls /dev/cu.*', '# 插上板子之前运行一次，插上之后再运行一次。', '# 第二次多出来的那一行，就是这块板子。'],
+      checks: ['插线之前，在终端里运行了一次 ls /dev/cu.*', '线插在标 COM 或 UART 的口上', '板子上的电源小灯亮了', '再运行一次 ls /dev/cu.*，多出了一行', '摸了一下芯片，不烫手'],
+      mistakes: ['没有多出一行：先换另一个 USB-C 口，再换一根线。只能充电的线最常见。', '板子发烫或有焦味：马上拔线，不要再插。', '电脑弹出要装驱动的提示：把提示的原文发给我，不要自己去网上找驱动装。'],
+      done: '电源灯亮着，终端里多出了一个串口。把那一行的名字记下来，后面要用。' },
+
+    { id: 'screen', title: '接屏幕的 8 根线', short: '脸', when: '约 20 分钟', gate: '等 S3 和屏幕到货',
+      lead: '先把 USB 线拔掉，再接线。一根一根来，每接一根就在下面的表里对一次。先接地线和电源线，再接其余六根。',
+      why: '屏幕用一种叫 SPI 的方式和 S3 说话：一根线打拍子（SCL），一根线传内容（SDA），另外几根告诉屏幕“现在轮到你”“这是命令还是画面”“重新启动”。VCC 和 GND 是电源的正和负。',
+      wiring: [{ module: { title: '2.0 寸屏幕', sub: 'GMT020-02 · 脚的顺序看板上印的字' }, wires: [
+        { pin: 'GND', to: 'G', color: 'black', does: '地线，电源的负极。最先接' },
+        { pin: 'VCC', to: '3V3', color: 'red', does: '电源正极。只能接 3V3，不能接 5V' },
+        { pin: 'SCL', to: 12, color: 'yellow', does: '时钟，打拍子' },
+        { pin: 'SDA', to: 11, color: 'blue', does: '数据，画面内容从这里过去' },
+        { pin: 'RST', to: 14, color: 'white', does: '复位，让屏幕重新启动' },
+        { pin: 'DC', to: 9, color: 'green', does: '区分这次传的是命令还是画面' },
+        { pin: 'CS', to: 10, color: 'orange', does: '片选，告诉屏幕轮到它听' },
+        { pin: 'BL', to: 13, color: 'purple', does: '背光，屏幕后面的灯' }
+      ] }],
+      checks: ['USB 线已经拔掉', 'GND 接到了 S3 上印着 G 或 GND 的脚', 'VCC 接到了 3V3，确认不是 5V', '其余六根线逐根对过表', '每根线都插到底，轻轻拉不会掉', '重新插上 USB，S3 的电源灯还亮'],
+      mistakes: ['VCC 接到 5V：这块屏可能会坏。通电前这一根要看两遍。', 'SDA 和 SCL 接反：不会坏，但屏幕不显示。', '照着位置数脚：不同厂的板子脚的顺序不一样，只认印的字。', '带着电插拔线：容易短路，养成先拔 USB 的习惯。'],
+      done: '8 根线都对过了，重新通电后板子正常。这时屏幕亮不亮都算正常，因为还没有程序告诉它显示什么。' },
+
+    { id: 'light', title: '点亮屏幕', short: '第一次看到画面', when: '约 30 分钟', gate: '等到货；测试程序还没写',
+      lead: '把一个测试程序传进 S3。它会让整块屏依次变成纯红、纯绿、纯蓝，再画一个朝上的箭头，最后画出脸。你负责看屏幕上实际出现了什么，告诉我，我来改程序。',
+      why: '同一种屏，不同厂做出来的会有细微差别：红蓝是否对调、颜色是否反过来、画面朝哪边。这些只能点亮了看，然后在程序里一项一项对上。',
+      note: '这一步需要的测试程序还不存在：仓库里现在没有 S3 的程序。到货之前我会把它写好，并把传进去的命令补在这里。',
+      table: { head: ['你看到的', '说明什么', '怎么办'], rows: [
+        ['红色显示成蓝色，蓝色显示成红色', '颜色顺序设反了', '告诉我，我改一个设置'],
+        ['颜色像照片底片', '反色的开关设反了', '告诉我，我改一个设置'],
+        ['箭头朝下、朝左或朝右', '画面旋转的方向不对', '告诉我箭头实际朝哪边'],
+        ['画面整体偏了，边上有一条杂色', '起始位置差了几个像素', '拍照给我，量出偏了多少'],
+        ['完全不亮', '多半是线', '回到上一步，重点查 VCC、GND、BL'],
+        ['亮了但是花屏或闪', '线太长或没插紧，或速度太快', '把线按紧；还不行就告诉我，我把速度调低']
+      ] },
+      checks: ['看到了纯红、纯绿、纯蓝，颜色是对的', '箭头朝上', '画面四边没有杂色', '看到了脸，会眨眼', '每种画面各拍了一张照片'],
+      mistakes: ['没亮就开始拔线重插：先拔 USB，再动线。', '只说“不对”：告诉我具体看到了什么颜色、箭头朝哪，或者直接拍照。'],
+      done: '屏幕上有一张会眨眼的脸，颜色和方向都对。这是整只玩偶第一次“活”过来。' },
+
+    { id: 'touch', title: '接摸头的电极', short: '皮肤', when: '约 15 分钟', gate: '铜箔胶带还没买',
+      lead: '剪一块约 3 × 3 厘米的铜箔胶带，贴在外壳内侧头顶的位置。用一根线把它连到 S3 的 GPIO1。只有这一根线。',
+      why: '人的手靠近铜箔时，铜箔上的电会有一点点变化。S3 的 GPIO1 能测出这个变化，所以隔着外壳摸也有反应，不需要按钮。',
+      wiring: [{ module: { title: '铜箔电极', sub: '贴在壳内头顶 · 约 3 × 3 厘米' }, wires: [
+        { pin: '铜箔', to: 1, color: 'brown', does: '感觉手有没有靠近。把线头压在胶带下面，或用鳄鱼夹夹住' }
+      ] }],
+      checks: ['USB 线已经拔掉', '铜箔贴平，没有翘起的角', '线头和铜箔接触牢靠，晃动外壳不会松', '线接到了 GPIO1', '这根线没有和屏幕的线缠在一起'],
+      mistakes: ['铜箔碰到了别的金属或别的线：会一直误触发。', '线太长、在壳里绕圈：容易受干扰，尽量短。', '通电的瞬间手正摸着头：S3 会把“被摸着”当成平时的状态，之后就不灵了。通电时手拿开。', '外壳太厚感觉不到：现在的壳壁厚 2.4 毫米，能不能隔着摸到还没试过，可能要把铜箔做大。'],
+      done: '线接好了。灵不灵要等测试程序：摸头时屏幕上的数字应该明显变化。这个程序也还没写。' },
+
+    { id: 'mic', title: '接麦克风', short: '耳朵', when: '约 20 分钟', gate: '麦克风还没买',
+      lead: '麦克风有 6 个脚。接法按 INMP441 这个型号写的；买了别的型号，先把它脚上的字发给我。',
+      why: '这种麦克风直接输出数字信号，用的方式叫 I2S，和屏幕的 SPI 有点像：一根线打拍子（SCK），一根线分左右声道（WS），一根线传声音（SD）。L/R 这个脚接地，表示它当左声道。',
+      wiring: [{ module: { title: '数字麦克风', sub: 'INMP441 · 型号还没定' }, wires: [
+        { pin: 'GND', to: 'G', color: 'black', does: '地线。最先接' },
+        { pin: 'VDD', to: '3V3', color: 'red', does: '电源。只能接 3V3' },
+        { pin: 'L/R', to: 'G', color: 'gray', does: '接地表示用左声道' },
+        { pin: 'SCK', to: 5, color: 'yellow', does: '时钟，打拍子' },
+        { pin: 'WS', to: 4, color: 'green', does: '左右声道的切换信号' },
+        { pin: 'SD', to: 6, color: 'blue', does: '数据，声音从这里进 S3' }
+      ] }],
+      checks: ['USB 线已经拔掉', 'VDD 接到了 3V3，确认不是 5V', 'GND 和 L/R 都接到了地', 'SCK、WS、SD 三根逐根对过表', '找到了麦克风的收音小孔，知道它朝哪边'],
+      mistakes: ['VDD 接到 5V：这个麦克风最高只能承受 3.6V，会坏。', '收音孔被挡住或朝里：装壳时孔要对着外壳上的麦克风孔。', 'S3 上的地不够用：板子上有好几个 G，随便哪个都行，它们是连通的。'],
+      done: '6 根线都对过了。能不能收到声音要等测试程序：对着它说话，电脑上应该看到音量在跳。' },
+
+    { id: 'speaker', title: '接功放和喇叭', short: '嘴', when: '约 20 分钟', gate: '功放和喇叭还没买',
+      lead: '分两段接：先把功放接到 S3（5 根线），再把喇叭接到功放（2 根线）。接法按 MAX98357A 这个型号写的。',
+      why: 'S3 自己推不动喇叭，所以中间要一块功放把信号放大。功放和麦克风一样用 I2S，只是方向反过来：声音从 S3 出去。它是整只玩偶最耗电的零件，所以电源接 5V，不接 3V3。',
+      wiring: [
+        { module: { title: '数字功放', sub: 'MAX98357A · 型号还没定' }, wires: [
+          { pin: 'GND', to: 'G', color: 'black', does: '地线。最先接' },
+          { pin: 'VIN', to: '5V', color: 'red', does: '电源。接 5V，声音才够大' },
+          { pin: 'BCLK', to: 15, color: 'yellow', does: '时钟，打拍子' },
+          { pin: 'LRC', to: 16, color: 'green', does: '左右声道的切换信号' },
+          { pin: 'DIN', to: 7, color: 'blue', does: '数据，声音从 S3 进功放' }
+        ] }
+      ],
+      extra: { title: '喇叭接到功放', rows: [['喇叭的一根线', '功放接线端子的 +'], ['喇叭的另一根线', '功放接线端子的 −']], note: '喇叭的两根线只接功放的这两个端子。功放上的 GAIN 和 SD 两个脚先空着不接。' },
+      checks: ['USB 线已经拔掉', 'VIN 接到了 5V', 'BCLK、LRC、DIN 三根逐根对过表', '喇叭的两根线都拧紧在功放的端子上', '喇叭的线没有碰到任何别的脚'],
+      mistakes: ['把喇叭的一根线接到地上：这种功放的两个输出都带信号，接地会烧功放。', '用 3V3 给功放供电：能响，但声音小还容易失真。', '接好后完全没声音：有的功放模块要把 SD 这个脚接到 3V3 才工作。这一条我没在实物上验证过，遇到再试。', '喇叭功率太小：声音开大会破音，展台上不够响。'],
+      done: '7 根线都对过了。响不响要等测试程序：它会放一声“嘀”，再放一句话。' },
+
+    { id: 'case', title: '接充电宝，装进外壳', short: '收尾', when: '约 40 分钟', gate: '外壳正在重新设计',
+      lead: '前面七步都在桌面上摊开做。这一步把电脑换成充电宝，再把所有东西装进外壳。外壳的屏幕版本你在重新设计，所以这里只写装的顺序和原则，不写具体位置。',
+      why: '装壳之前先让它在桌面上完整跑一遍，是因为装进去以后再发现哪根线松了，要全部拆出来。',
+      order: ['先在桌面上用充电宝供电跑 30 分钟。有的充电宝电流太小会自己关机，要先知道你这个会不会。', '屏幕固定在前壳的窗口后面，四边不受力，线从侧面出。', 'S3 和功放固定在可拆的托板上，USB-C 口对着外壳上的缺口。', '喇叭贴着后壳上的出声孔，麦克风的收音孔对着麦克风孔。', '铜箔贴在头顶内侧，线沿着壳壁走。', '所有线用扎带或胶带固定，合壳时不能被夹到。', '合上前后两半，上螺丝。再完整试一遍：叫醒、教一句、听它学。'],
+      checks: ['用充电宝连续跑了 30 分钟没有断电', '合壳之前，屏幕、摸头、麦克风、喇叭各试过一次', '晃动外壳，里面没有东西在动', 'S3 带天线的那一头旁边没有金属和充电宝', '不拆壳也能插拔 USB-C 线', '合壳之后又完整试了一遍'],
+      mistakes: ['充电宝贴着 S3 的天线：Wi-Fi 会变差，表现为反应慢或断线。', '线被两半壳夹住：合不严，还可能把线夹断。', '喇叭没贴紧壳：声音发散、变小。', '所有东西都用胶粘死：坏了没法修。用螺丝和托板。'],
+      done: '合着壳、只靠充电宝，它能被叫醒、听你说话、学你说话。到这一步硬件就装完了。' }
+  ];
+
+  // ---- 记住打过的勾（只存在这台设备的浏览器里） ----
+  const KEY = 'bsm-assembly-checks';
+  let ticks = {};
+  try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (error) { ticks = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (error) { /* 存不了也照常用 */ } };
+  const isDone = step => step.checks.every((_, i) => ticks[`${step.id}-${i}`]);
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key === 'class') node.className = value; else if (key === 'text') node.textContent = value; else node.setAttribute(key, value);
+    }
+    for (const kid of kids) if (kid) node.append(kid);
+    return node;
+  };
+  const SVG = 'http://www.w3.org/2000/svg';
+  const svg = (tag, attrs = {}, text) => {
+    const node = document.createElementNS(SVG, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  /** 接线图：左边模块，右边 S3，中间是线。两边只画这一步用到的脚。 */
+  function wiringFigure(block) {
+    const rows = block.wires, gap = 38, top = 78;
+    const s3Pins = [...new Set(rows.map(w => String(w.to)))];
+    const height = top + Math.max(rows.length, s3Pins.length) * gap + 16;
+    const root = svg('svg', { viewBox: `0 0 720 ${height}`, role: 'img', 'aria-label': `${block.module.title} 到 S3 的接线图` });
+    const board = (x, title, sub) => {
+      root.append(svg('rect', { x, y: 14, width: 236, height: height - 28, rx: 12, fill: 'var(--board)' }));
+      root.append(svg('text', { x: x + 16, y: 40, class: 'on-board', 'font-size': 15, 'font-weight': 700 }, title));
+      root.append(svg('text', { x: x + 16, y: 58, class: 'on-board', 'font-size': 11.5, opacity: .8 }, sub));
+    };
+    board(14, block.module.title, block.module.sub);
+    board(470, 'ESP32-S3 开发板', '按板上印的字找脚');
+    const yLeft = i => top + i * gap + 10;
+    const yRight = key => top + s3Pins.indexOf(String(key)) * gap + 10;
+    // 先画线，再画焊盘和字，焊盘压在线头上
+    rows.forEach((wire, i) => {
+      const y1 = yLeft(i), y2 = yRight(wire.to), d = `M250 ${y1} C 350 ${y1}, 370 ${y2}, 470 ${y2}`;
+      root.append(svg('path', { d, fill: 'none', stroke: 'var(--case)', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+      root.append(svg('path', { d, fill: 'none', stroke: WIRE[wire.color][1], 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    });
+    rows.forEach((wire, i) => {
+      const y = yLeft(i);
+      root.append(svg('circle', { cx: 250, cy: y, r: 6.5, fill: 'var(--pad)' }));
+      root.append(svg('text', { x: 236, y: y + 5, class: 'on-board mono', 'font-size': 14, 'text-anchor': 'end' }, wire.pin));
+    });
+    s3Pins.forEach(key => {
+      const y = yRight(key), pin = S3[key];
+      root.append(svg('circle', { cx: 470, cy: y, r: 6.5, fill: 'var(--pad)' }));
+      root.append(svg('text', { x: 484, y: y + 5, class: 'on-board mono', 'font-size': 14 }, pin.label));
+      root.append(svg('text', { x: 690, y: y + 4, class: 'on-board', 'font-size': 11, 'text-anchor': 'end', opacity: .75 }, `板上印 ${pin.silk}`));
+    });
+    return el('figure', { class: 'figure' }, root, el('figcaption', { text: '线的颜色只是为了方便对照。手头没有这个颜色就换一种，但电源用红、地用黑最好别改。' }));
+  }
+
+  /** 总览图：S3 在中间，五样东西各用几根线连过来。 */
+  function overviewFigure() {
+    const root = svg('svg', { viewBox: '0 0 720 300', role: 'img', 'aria-label': '所有零件怎么连到 S3 的总览' });
+    const box = (x, y, w, h, title, sub, main) => {
+      root.append(svg('rect', { x, y, width: w, height: h, rx: 10, fill: main ? 'var(--board)' : 'var(--surface)', stroke: 'var(--line)', 'stroke-width': main ? 0 : 1.5 }));
+      root.append(svg('text', { x: x + w / 2, y: y + h / 2 - (sub ? 3 : -5), 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, class: main ? 'on-board' : '' }, title));
+      if (sub) root.append(svg('text', { x: x + w / 2, y: y + h / 2 + 15, 'text-anchor': 'middle', 'font-size': 11.5, class: main ? 'on-board' : 'quiet' }, sub));
+    };
+    const link = (x1, y1, x2, y2, label, lx, ly) => {
+      root.append(svg('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 2 }));
+      root.append(svg('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': 12, class: 'quiet' }, label));
+    };
+    link(190, 62, 280, 120, '8 根线', 222, 80); link(190, 208, 280, 160, '1 根线', 222, 200);
+    link(530, 62, 440, 120, '6 根线', 498, 80); link(530, 208, 440, 160, '5 根线', 498, 200);
+    link(360, 190, 360, 232, 'USB-C', 392, 216); link(610, 232, 610, 250, '', 0, 0);
+    box(280, 90, 160, 100, 'ESP32-S3', '主控', true);
+    box(30, 30, 160, 64, '屏幕', '脸 · 第 3 步'); box(30, 176, 160, 64, '铜箔电极', '摸头 · 第 5 步');
+    box(530, 30, 160, 64, '麦克风', '耳朵 · 第 6 步'); box(530, 168, 160, 64, '功放', '第 7 步'); box(550, 250, 120, 36, '喇叭 · 2 根线');
+    box(280, 232, 160, 52, '电脑或充电宝', '供电');
+    return el('figure', { class: 'figure' }, root, el('figcaption', { text: '一共 20 根杜邦线加 2 根喇叭线。每一步只接其中一组，接完一组就停下来检查。' }));
+  }
+
+  function wireTable(block) {
+    const body = el('tbody');
+    for (const wire of block.wires) {
+      const swatch = el('span', { class: 'swatch' }); swatch.style.background = WIRE[wire.color][1];
+      const color = el('td', {}, swatch); color.append(WIRE[wire.color][0]);
+      body.append(el('tr', {}, color, el('td', { class: 'pin', text: wire.pin }), el('td', { class: 'pin', text: S3[wire.to].label }), el('td', { text: wire.does })));
+    }
+    const head = el('thead', {}, el('tr', {}, ...['线的颜色', `${block.module.title}上的脚`, 'S3 上的脚', '这根线做什么'].map(t => el('th', { text: t }))));
+    return el('div', { class: 'table-wrap' }, el('table', {}, head, body));
+  }
+  const plainTable = (headRow, rows) => el('div', { class: 'table-wrap' }, el('table', {},
+    el('thead', {}, el('tr', {}, ...headRow.map(t => el('th', { text: t })))),
+    el('tbody', {}, ...rows.map(row => el('tr', {}, ...row.map(t => el('td', { text: t })))))));
+  const block = (title, ...kids) => el('section', { class: 'block' }, el('h3', { text: title }), ...kids);
+  const bullets = items => el('ul', { class: 'plain' }, ...items.map(t => el('li', { text: t })));
+
+  function renderRail(current) {
+    const rail = document.getElementById('rail');
+    rail.textContent = '';
+    STEPS.forEach((step, i) => {
+      const link = el('a', { href: `#${step.id}`, class: isDone(step) ? 'done' : '' },
+        el('span', { class: 'num', text: isDone(step) ? '✓' : String(i + 1) }),
+        el('span', {}, document.createTextNode(step.title), el('small', { text: step.short })));
+      if (step.id === current) link.setAttribute('aria-current', 'step');
+      rail.append(link);
+    });
+  }
+
+  function renderStep(step) {
+    const index = STEPS.indexOf(step), main = document.getElementById('main');
+    main.textContent = '';
+    main.append(el('div', { class: 'step-head' },
+      el('span', { class: 'kicker', text: `第 ${index + 1} 步，共 ${STEPS.length} 步` }),
+      el('h2', { text: step.title }), el('span', { class: 'chip', text: step.when }), el('span', { class: 'chip', text: step.gate })));
+    main.append(el('p', { class: 'lead', text: step.lead }), el('p', { class: 'why', text: step.why }));
+    if (step.note) main.append(el('div', { class: 'notice', style: 'margin:16px 0 0', text: step.note }));
+    if (step.overview) main.append(block('全貌', overviewFigure()));
+    if (step.parts) main.append(block('这些零件', el('div', { class: 'parts' }, ...step.parts.map(part => el('div', { class: 'part' },
+      el('h4', { text: part.name }), el('span', { class: `chip${part.state.startsWith('已买') || part.state.startsWith('手头') ? ' ok' : ''}`, style: 'justify-self:start', text: part.state }),
+      el('p', { text: part.what }), el('p', { class: 'look', text: `到手后看：${part.look}` }))))));
+    if (step.code) main.append(block('在终端里', el('pre', { text: step.code.join('\n') })));
+    for (const wiring of step.wiring || []) main.append(block(`${wiring.module.title}怎么接`, wiringFigure(wiring)), block('逐根对照', wireTable(wiring)));
+    if (step.extra) main.append(block(step.extra.title, plainTable(['从', '接到'], step.extra.rows), el('p', { class: 'cap', text: step.extra.note })));
+    if (step.table) main.append(block('看到什么，说明什么', plainTable(step.table.head, step.table.rows)));
+    if (step.order) main.append(block('装的顺序', el('ol', { style: 'margin:0;padding-left:1.4em;display:grid;gap:6px;max-width:70ch' }, ...step.order.map(t => el('li', { text: t })))));
+
+    const list = el('ol', { class: 'todo' });
+    step.checks.forEach((text, i) => {
+      const id = `${step.id}-${i}`, box = el('input', { type: 'checkbox', id: `check-${id}` });
+      box.checked = Boolean(ticks[id]);
+      box.addEventListener('change', () => { ticks[id] = box.checked; save(); renderRail(step.id); });
+      list.append(el('li', {}, el('label', { for: `check-${id}` }, box, el('span', { text }))));
+    });
+    main.append(block('做完一项，勾一项', list), block('容易出的错', bullets(step.mistakes)),
+      block('怎样算做完', el('div', { class: 'done-box' }, el('b', { text: '做完的标志　' }), document.createTextNode(step.done))));
+
+    const prev = el('button', { type: 'button', text: '上一步' }), next = el('button', { type: 'button', class: 'primary', text: index === STEPS.length - 1 ? '回到第 1 步' : `下一步：${STEPS[index + 1].title}` });
+    prev.disabled = index === 0;
+    prev.addEventListener('click', () => { location.hash = STEPS[index - 1].id; });
+    next.addEventListener('click', () => { location.hash = STEPS[(index + 1) % STEPS.length].id; });
+    main.append(el('div', { class: 'pager' }, prev, next));
+  }
+
+  function show() {
+    const step = STEPS.find(s => s.id === location.hash.slice(1)) || STEPS[0];
+    renderRail(step.id); renderStep(step);
+  }
+  window.addEventListener('hashchange', () => { show(); window.scrollTo({ top: 0 }); });
+  show();
+})();
+</script>

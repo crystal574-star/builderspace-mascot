@@ -15,13 +15,13 @@
 |---|---|---|
 | 外壳建模、3D 打印 | [shell/](shell/) | Python 3.12（numpy、scipy、opencv、Pillow、trimesh、manifold3d），渲染要 Blender |
 | 屏幕表情 | [preview/](preview/README.md) | 浏览器，Python 起一个本地服务 |
-| 板子上的程序 | [firmware/](firmware/) | ESP-IDF 或 Arduino，ESP32-S3 和 C3 板 |
+| 板子上的程序 | [firmware/](firmware/) | ESP-IDF 或 Arduino，ESP32-S3 板 |
 | 接线、采购、量尺寸 | [hardware/](hardware/)、[docs/PURCHASES.md](docs/PURCHASES.md)、[docs/SOP.md](docs/SOP.md) | 实物 |
 | 角色、介绍内容 | [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)、[docs/TASKS.md](docs/TASKS.md) 的 D 包 | |
 
 ## 现在最缺人的地方
 
-- 量实物：S3 板、2 寸屏、C3 板的长宽和孔位，外壳大小要靠这些数定。
+- 量实物：S3 板、2 寸屏的长宽和孔位，外壳大小要靠这些数定。
 - 试打印：外壳还没切片、没打印过，止口松紧和打印朝向都要试。
 - 选音频零件：麦克风、功放、喇叭还没买。
 - S3 固件：点亮屏幕、显示眼睛，还没开始。

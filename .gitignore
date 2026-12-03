@@ -21,3 +21,12 @@ wifi*.json
 *.stl
 *.blend
 *.blend1
+
+# 本机模拟的 Python 环境
+.venv/
+.claude/
+
+# KiCad 的临时文件
+hardware/kicad/.history/
+*.lck
+*.kicad_prl

@@ -1,7 +1,4 @@
 id,phase,item,qty,spec,status,supplier,listing,unit_price_aud,price_seen,notes
-OWN-01,已有,ESP32-C3 开发板,6,板型和排针待实物核对,owned,,,,,留作灯带实验和备用
-OWN-02,已有,WS2812 灯带,1,,owned,,,,,可选装饰，不在 P1 主线
-OWN-03,已有,WS2812B 2020 灯珠,80,,owned,,,,,
 OWN-04,已有,面包板,1,,owned,,,,,P1 直接用
 OWN-05,已有,杜邦线,1 组,公母头待核对,owned,,,,,选定的屏幕不带线；板子和屏幕都是公头排针，直连用母对母，过面包板用公对公，共 8 根，不合用就补一组
 P1-01,P1,带 8MB PSRAM 的 ESP32-S3 开发板,1,模组 ESP32-S3-WROOM-1 N16R8 或 N8R8；排针已焊,ordered,eBay AU edgeinnovator,https://www.ebay.com.au/itm/307145475327,19.98,2026-11-25,用户 11-25 选定“最省”买法。兼容板 N16R8，商品图是双 USB-C、排针已焊；页面写 11-27 至 11-30 送达，不接受退货；备选见 PURCHASES。到货按 SOP-02 核对丝印；11-27 用户告知采购已完成，是否就是这条商品、到手价、订单号待补
