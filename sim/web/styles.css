@@ -1,0 +1,57 @@
+:root {
+  --bg: #0b0b0d; --panel: #16161a; --line: #2a2a31; --text: #f4f4f5; --quiet: #a1a1aa;
+  --accent: #fb8c3a; --accent-dark: #c2410c; --good: #4ade80; --warn: #fbbf24; --bad: #f87171;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 15px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.app { max-width: 1120px; margin: 0 auto; padding: 16px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.topbar strong { display: block; font-size: 17px; }
+.topbar span { color: var(--quiet); font-size: 13px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+
+.screen-frame { background: #000; border: 1px solid var(--line); border-radius: 18px; padding: 10px; touch-action: none; }
+#screen { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.hold {
+  width: 100%; margin-top: 12px; padding: 16px; border: 0; border-radius: 14px; background: var(--accent); color: #1a0d02;
+  font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.hold[aria-pressed="true"] { background: var(--bad); color: #fff; }
+.hold:disabled { background: #3a3a42; color: var(--quiet); cursor: wait; }
+.hold:focus-visible, .button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hint { min-height: 1.5em; margin: 8px 2px 0; color: var(--quiet); font-size: 13px; }
+.hint.is-error { color: var(--warn); }
+
+.type-form { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.type-form label { display: block; margin-bottom: 6px; color: var(--quiet); font-size: 13px; }
+.type-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.type-row input { flex: 1 1 180px; min-width: 0; }
+input[type="text"], select {
+  padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f0f12; color: var(--text); font: inherit;
+}
+.button { padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: #26262c; color: var(--text); font: inherit; cursor: pointer; }
+.button:disabled { color: var(--quiet); cursor: wait; }
+.button-quiet { background: transparent; color: var(--quiet); }
+
+.panel { display: grid; gap: 14px; }
+.panel section { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.panel h2 { margin: 0 0 10px; font-size: 14px; }
+.quiet { color: var(--quiet); font-weight: 400; }
+.facts { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 6px 10px; margin: 0; }
+.facts dt { color: var(--quiet); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.level { display: inline-block; padding: 1px 9px; border-radius: 999px; font-weight: 600; }
+.level-loves { background: #4c1d95; } .level-likes { background: #14532d; } .level-meh, .level-sound { background: #3f3f46; } .level-hates { background: #7f1d1d; }
+.modes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.modes li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 4px 8px; align-items: baseline; }
+.modes .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--quiet); }
+.modes .is-good .dot { background: var(--good); } .modes .is-warn .dot { background: var(--warn); } .modes .is-wait .dot { background: var(--quiet); }
+.modes small { grid-column: 2; color: var(--quiet); overflow-wrap: anywhere; }
+.vocab { display: grid; gap: 6px; max-height: 260px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.vocab li { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.vocab .phrase { overflow-wrap: anywhere; }
+.vocab .meta { flex: none; color: var(--quiet); font-size: 12px; }
+.panel-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 12px; }

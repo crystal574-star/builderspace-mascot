@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BuilderSpace 吉祥物 · 教 AI 说话</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="face-model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div><strong>BuilderSpace 吉祥物</strong><span>教 AI 说话 · 本机模拟</span></div>
+      <span class="chip">网页当玩偶，电脑麦克风当耳朵</span>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="玩偶">
+        <div class="screen-frame">
+          <canvas id="screen" width="640" height="480" role="img" aria-label="玩偶的屏幕">你的浏览器需要支持 Canvas。</canvas>
+        </div>
+        <button id="hold" class="hold" aria-pressed="false">按住，教它一句话</button>
+        <p id="hint" class="hint" aria-live="polite">按住屏幕、按钮或空格键说话，松开结束。最长 8 秒。它会用自己的嗓音学你。</p>
+
+        <form id="type-form" class="type-form">
+          <label for="type-text">不用麦克风，直接打一句</label>
+          <div class="type-row">
+            <input id="type-text" type="text" maxlength="200" autocomplete="off" placeholder="比如：今天中午吃什么">
+            <select id="type-language" aria-label="这句话的语言">
+              <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option>
+              <option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option>
+              <option value="de">Deutsch</option><option value="id">Indonesia</option><option value="hi">हिन्दी</option>
+              <option value="ar">العربية</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
+            </select>
+            <button type="submit" class="button">教它</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <section>
+          <h2>这一次</h2>
+          <dl id="last" class="facts">
+            <dt>听到</dt><dd id="last-text">—</dd>
+            <dt>语言</dt><dd id="last-language">—</dd>
+            <dt>喜欢程度</dt><dd id="last-level">—</dd>
+            <dt>它说</dt><dd id="last-say">—</dd>
+            <dt>词库</dt><dd id="last-stored">—</dd>
+          </dl>
+        </section>
+        <section>
+          <h2>电脑这一侧</h2>
+          <ul id="modes" class="modes"></ul>
+        </section>
+        <section>
+          <h2>词库 <span id="vocab-count" class="quiet"></span></h2>
+          <ol id="vocab" class="vocab"></ol>
+          <div class="panel-actions">
+            <button id="reset" class="button button-quiet">清空词库</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
