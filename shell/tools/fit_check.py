@@ -33,8 +33,6 @@ if __name__ == '__main__':
     gx, gy, d, zf, zb = cavity(1.0)
     print('now: cavity depth max %.1f mm; area with depth >= 10: %.0f mm2, >= 15: %.0f, >= 18: %.0f, >= 20: %.0f' % (d.max(), *[(d >= t).sum() * STEP * STEP for t in (10, 15, 18, 20)]))
     parts = {
-        'C3 SuperMini, pins + plug-in wires (22.5 x 18 x 24)': (22.5, 18, 24),
-        'C3 SuperMini, wires soldered flat (22.5 x 18 x 6)': (22.5, 18, 6),
         'S3 board 57 x 28, pins + plug-in wires (h 26)': (57, 28, 26),
         'S3 board 69 x 28, pins + plug-in wires (h 26)': (69, 28, 26),
         'S3 board 57 x 28, lying flat no plugs (h 14)': (57, 28, 14),
